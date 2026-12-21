@@ -1,0 +1,219 @@
+.pc {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  background: oklch(0.935 0.006 250);
+  color: oklch(0.22 0.02 250);
+  font-family: var(--font-onest), system-ui, sans-serif;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  --pad: clamp(20px, 4vw, 56px);
+}
+.pc-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 26px var(--pad);
+  font-size: 0.9375rem;
+}
+.pc-mark {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.pc-nav nav {
+  display: flex;
+  gap: clamp(18px, 3vw, 34px);
+}
+.pc-nav nav a:hover {
+  color: oklch(0.64 0.19 42);
+}
+.pc-main {
+  width: min(100%, 880px);
+  margin-inline: auto;
+  padding: 0 var(--pad);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(20px, 4svh, 40px);
+}
+.pc-intro {
+  text-align: center;
+}
+.pc-role {
+  margin: 0 0 14px;
+  font-size: 0.9375rem;
+  color: oklch(0.42 0.02 250);
+}
+.pc-intro h1 {
+  margin: 0;
+  font-weight: 560;
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
+}
+
+.pc-box {
+  background: oklch(0.99 0.003 250);
+  border-radius: 22px;
+  box-shadow:
+    0 0 0 1px oklch(0.22 0.02 250 / 0.07),
+    0 30px 60px -34px oklch(0.22 0.04 250 / 0.35);
+  overflow: hidden;
+  transition: box-shadow 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pc-box[data-focus="true"] {
+  box-shadow:
+    0 0 0 2px oklch(0.64 0.19 42),
+    0 30px 60px -34px oklch(0.22 0.04 250 / 0.35);
+}
+.pc-input {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 20px;
+  height: 64px;
+  border-bottom: 1px solid oklch(0.22 0.02 250 / 0.08);
+}
+.pc-input svg {
+  width: 20px;
+  height: 20px;
+  color: oklch(0.45 0.02 250);
+  flex: none;
+}
+.pc-input input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: 500 1.125rem var(--font-onest), sans-serif;
+  letter-spacing: -0.01em;
+  color: inherit;
+}
+.pc-input input::placeholder {
+  color: oklch(0.45 0.02 250);
+  opacity: 1;
+}
+.pc-input kbd {
+  font: 500 0.75rem var(--font-mono), monospace;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: oklch(0.955 0.004 250);
+  color: oklch(0.42 0.02 250);
+}
+.pc-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+}
+.pc-row {
+  border-radius: 14px;
+  transition: background 300ms;
+}
+.pc-row[data-open="true"] {
+  background: oklch(0.965 0.004 250);
+}
+.pc-q {
+  width: 100%;
+  appearance: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 18px;
+  padding: 16px 16px;
+  text-align: left;
+  color: inherit;
+}
+.pc-qtext {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+}
+.pc-qname {
+  font: 500 0.75rem var(--font-mono), monospace;
+  color: oklch(0.45 0.02 250);
+  white-space: nowrap;
+}
+.pc-row[data-open="true"] .pc-qname {
+  color: oklch(0.52 0.19 42);
+}
+.pc-answer {
+  overflow: hidden;
+}
+.pc-answer-in {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 24px;
+  padding: 2px 16px 18px;
+  align-items: center;
+}
+.pc-vis {
+  border-radius: 14px;
+  background: oklch(0.99 0.003 250);
+  box-shadow: 0 0 0 1px oklch(0.22 0.02 250 / 0.07);
+  overflow: hidden;
+}
+.pc-text h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+.pc-text p {
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: oklch(0.36 0.02 250);
+}
+.pc-text ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.pc-text li {
+  font: 400 0.6875rem var(--font-mono), monospace;
+  padding: 3px 8px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px oklch(0.22 0.02 250 / 0.14);
+}
+.pc-open {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: oklch(0.52 0.19 42);
+}
+.pc-empty {
+  padding: 24px 16px;
+  color: oklch(0.42 0.02 250);
+  font-size: 0.9375rem;
+}
+.pc-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 22px var(--pad) 28px;
+  font-size: 0.8125rem;
+  color: oklch(0.4 0.02 250);
+}
+.pc-foot span:last-child {
+  display: flex;
+  gap: 22px;
+}
+@media (max-width: 720px) {
+  .pc-answer-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pc-qname {
+    display: none;
+  }
+}

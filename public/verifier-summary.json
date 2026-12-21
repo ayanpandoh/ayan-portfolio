@@ -1,0 +1,16 @@
+{
+  "n_corrupted": 880,
+  "n_truly_inequivalent": 805,
+  "n_equivalent_by_exhaustion": 75,
+  "oracle": {
+    "detection_rate": 1,
+    "false_alarm_rate": 0,
+    "verified_rate_on_equivalent": 1,
+    "unknown_rate": 0,
+    "decided_by_exhaustive_fallback": 1,
+    "witnesses_all_real": true,
+    "latency_ms_mean": 12.55,
+    "latency_ms_p95": 2.3,
+    "latency_ms_max": 10009.15
+  }
+}

@@ -1,0 +1,26 @@
+/* shared prototype chrome */
+.proto-switch {
+  position: fixed;
+  z-index: 100;
+  left: 50%;
+  bottom: 16px;
+  translate: -50% 0;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: oklch(0.2 0.02 265 / 0.9);
+  font: 600 12px var(--font-mono), monospace;
+}
+.proto-switch a {
+  width: 30px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: oklch(0.9 0 0);
+}
+.proto-switch a[data-on="true"] {
+  background: oklch(0.98 0 0);
+  color: oklch(0.2 0.02 265);
+}

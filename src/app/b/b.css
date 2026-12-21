@@ -1,0 +1,1063 @@
+@font-face {
+  font-family: "Hanken";
+  src: url("/hanken.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.folio {
+  font-kerning: normal;
+  font-optical-sizing: auto;
+}
+@view-transition {
+  navigation: auto;
+}
+body:has(.folio) {
+  background: #141210;
+  color: #f5e5cb;
+}
+.folio {
+  --blue: #91d7e8;
+  --rule: #f5e5cb42;
+  width: min(88%, 1260px);
+  margin: auto;
+  font-family: "Hanken", sans-serif;
+}
+.folio :is(header, nav, footer, .jump) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.folio header {
+  height: 94px;
+  font-size: 16px;
+  letter-spacing: -0.035em;
+}
+.folio header > a {
+  font-weight: 650;
+  font-size: 22px;
+  letter-spacing: -0.045em;
+}
+.folio nav {
+  gap: clamp(15px, 3vw, 48px);
+}
+.folio :is(nav, footer) a:hover,
+.folio .jump:hover {
+  color: var(--blue);
+}
+.folio :where(h1, h2, h3, footer > a:first-child) {
+  font:
+    610 clamp(48px, 6.5vw, 94px)/1.06 "Hanken",
+    sans-serif;
+  letter-spacing: -0.055em;
+}
+.folio p {
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.56;
+  letter-spacing: -0.012em;
+  color: #e4d5c0;
+  max-width: 46ch;
+}
+.folio .entry {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6%;
+}
+
+.folio .jump {
+  width: fit-content;
+  gap: 16px;
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  border-bottom: 1px solid;
+  padding-bottom: 4px;
+}
+.folio .jump span {
+  font-size: 21px;
+  transition: translate 0.3s;
+}
+.folio button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.folio .art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.folio #work,
+.folio footer,
+.folio .entry + .entry {
+  border-top: 1px solid var(--rule);
+}
+.folio h2,
+.folio footer > a:first-child {
+  font-size: clamp(34px, 3.6vw, 52px);
+}
+.folio h2 {
+  padding-top: 44px;
+}
+.folio .entry {
+  padding: 5vw 0;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 8%;
+}
+.folio h3 {
+  font-size: clamp(32px, 4.4vw, 64px);
+  margin: 16px 0 22px;
+}
+.folio small,
+.folio figcaption {
+  font:
+    14px/1.5 var(--font-mono),
+    monospace;
+  color: #efad67;
+}
+.folio .entry .jump {
+  margin-top: 30px;
+}
+.folio .art {
+  background: var(--vis-bg);
+  --vis-ink: white;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.folio .art-listed {
+  --vis-bg: #492019;
+  --vis-accent: #ffb4a2;
+}
+.folio .art-routevision {
+  --vis-bg: #38201a;
+  --vis-accent: #cbf27a;
+}
+.folio .art-marginguard {
+  --vis-bg: #252322;
+  --vis-accent: #95ddff;
+}
+.folio .art-flowstate {
+  --vis-bg: #282422;
+  --vis-accent: #91d7e8;
+}
+.folio footer {
+  padding: 6vw 0;
+}
+.folio article {
+  max-width: 940px;
+  margin: 5vw auto 9vw;
+}
+.folio article h1 {
+  margin: 20px 0 32px;
+}
+.folio article p {
+  max-width: 62ch;
+  margin: 20px 0;
+}
+.folio figure {
+  margin: 48px auto;
+  max-width: 740px;
+}
+.folio figcaption {
+  margin-top: 14px;
+}
+.folio article h2 {
+  font-size: clamp(28px, 2.7vw, 40px);
+}
+.folio article .jump {
+  margin-top: 60px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .folio .entry .art-routevision img {
+      animation: track-receiver linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes track-receiver {
+      from {
+        object-position: 15% center;
+      }
+      to {
+        object-position: 72% center;
+      }
+    }
+  }
+}
+@media (max-width: 760px) {
+  .folio header {
+    height: 74px;
+    font-size: 14px;
+  }
+  .folio header > a {
+    font-size: 18px;
+  }
+  .folio .entry {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+    align-items: stretch;
+    padding: 42px 0;
+  }
+  .folio h1 {
+    font-size: min(13vw, 68px);
+  }
+  .folio .entry {
+    gap: 24px;
+  }
+  .folio .entry h3 {
+    margin: 8px 0 14px;
+  }
+  .folio footer {
+    padding: 45px 0;
+    font-size: 14px;
+  }
+  .folio footer > a:first-child {
+    font-size: 9vw;
+  }
+  .folio article {
+    margin: 45px auto;
+  }
+  .folio article h1 {
+    font-size: min(12.5vw, 76px);
+  }
+}
+@media (max-width: 370px) {
+  .folio header nav {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .folio header svg {
+    width: 37px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .folio * {
+    transition: none !important;
+    animation: none !important;
+  }
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+}
+.folio article section,
+.folio article > p {
+  max-width: 740px;
+  margin-inline: auto;
+}
+.folio article > p:first-of-type {
+  margin-left: 0;
+}
+.folio article figure:first-of-type {
+  max-width: 620px;
+}
+.folio .entry {
+  scroll-margin-top: 96px;
+}
+
+/* Keep the type column consistent even for long names. */
+@media (min-width: 761px) {
+  .folio .entry {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .folio .entry h3 {
+    font-size: min(4.4vw, 64px);
+  }
+  .folio .entry:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+  .folio .entry:nth-of-type(even) .try {
+    order: 1;
+  }
+}
+@media (max-width: 760px) {
+  .folio .entry h3 {
+    font-size: min(11vw, 54px);
+  }
+}
+.folio header {
+  position: relative;
+  z-index: 3;
+  height: 80px;
+  letter-spacing: 0;
+}
+.folio header > a {
+  display: flex;
+}
+.folio .cover {
+  height: max(100svh, 700px);
+  position: relative;
+  margin: -80px calc(50% - 50vw) 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.world {
+  position: absolute;
+  inset: 0;
+  background: url(/desert/night.webp) center/100% 100%;
+  z-index: -1;
+}
+.world > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: 100% 100%;
+}
+.world .sun {
+  inset: 16% auto auto 55%;
+  width: min(35vw, 59svh);
+  height: auto;
+  aspect-ratio: 1;
+  background-image: url(/desert/sun.webp);
+  transform: translateY(calc(var(--depth, 0) * 42%));
+}
+.world .moon {
+  inset: 18% auto auto 87%;
+  width: 4vw;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset 0.7vw -0.24vw 0 #f5dfbd;
+  rotate: -24deg;
+}
+.ridges {
+  background-image: url(/desert/ridges.webp);
+  translate: 0 calc(var(--depth, 0) * 14%);
+}
+
+.distance {
+  background-image: url(/desert/distance.webp);
+  translate: 0 calc(var(--depth, 0) * 8%);
+}
+.crest {
+  background-image: url(/desert/crest.webp);
+  translate: 0 calc(var(--depth, 0) * 4%);
+}
+.front {
+  background-image: url(/desert/front.webp);
+}
+.world canvas {
+  clip-path: inset(64% 0 10% 0);
+}
+.cover:after,
+.folio footer:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/desert/paper.webp);
+  mix-blend-mode: soft-light;
+  opacity: 0.56;
+  pointer-events: none;
+  mask-image: linear-gradient(black 85%, transparent);
+}
+.letter {
+  position: absolute;
+  top: 21%;
+  left: max(6%, (100% - 1260px)/2);
+  width: min(46%, 680px);
+}
+.folio .letter .signature {
+  margin: 0;
+  font-size: min(5.4vw, 10svh, 80px);
+  line-height: 1.08;
+  white-space: nowrap;
+}
+.signature {
+  min-height: 1.08em;
+}
+.signature .caret {
+  display: inline-block;
+  width: 0.07em;
+  height: 0.86em;
+  margin-inline: 0.04em;
+  vertical-align: -0.08em;
+  background: #e1a54d;
+  animation: caret 1.1s steps(1) infinite;
+}
+.signature .guess {
+  color: #8f847a;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signature .caret {
+    animation: none;
+  }
+}
+.folio .letter p {
+  font-size: clamp(16px, 1.34vw, 21px);
+  line-height: 1.42;
+  max-width: 46ch;
+  margin-top: 3.4vh;
+  color: #ffedda;
+  text-shadow: 0 1px 4px #29120b;
+}
+.descend {
+  position: absolute;
+  left: max(6%, (100% - 1260px)/2);
+  bottom: 2.5%;
+  font-size: 17px;
+  letter-spacing: 0.02em;
+}
+.descend span,
+.folio .jump span {
+  margin-left: 12px;
+  color: var(--blue);
+}
+.folio #work {
+  position: relative;
+  border: 0;
+  padding: 5vw 0;
+}
+.folio #work h2 {
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 450;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--rule);
+  padding: 0 0 24px;
+}
+.folio .entry h3,
+.folio article h1 {
+  font-weight: 520;
+  letter-spacing: -0.045em;
+}
+.folio .art {
+  border-radius: 0;
+}
+.folio footer {
+  position: relative;
+  isolation: isolate;
+  background: #141210;
+  margin: 0 calc(50% - 50vw);
+  padding: 7vw max(6%, (100% - 1260px)/2) 18vw;
+  overflow: hidden;
+  border: 0;
+}
+.folio footer:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(/desert/front.webp) center bottom/100% 156% no-repeat;
+}
+@media (max-width: 760px) {
+  .folio header {
+    font-size: 14px;
+    height: 68px;
+  }
+  .folio nav {
+    gap: 14px;
+  }
+  .folio .cover {
+    margin-top: -68px;
+    height: max(100svh, 760px);
+  }
+  .letter {
+    top: 13%;
+    width: 88%;
+  }
+  .folio .letter p {
+    margin-top: 22px;
+    font-size: 16px;
+    line-height: 1.38;
+    max-width: 40ch;
+  }
+  .world {
+    inset: 0 -22% 0 -45%;
+  }
+  .world .sun {
+    top: 47%;
+    left: 52%;
+    width: min(51vw, 300px);
+  }
+  .world .moon {
+    top: 44%;
+    left: 47%;
+    width: 7vw;
+  }
+
+  .world :is(.ridges, .distance, .crest, .front) {
+    top: 25%;
+    height: 75%;
+  }
+  .folio #work {
+    padding-top: 56px;
+  }
+  .folio footer {
+    padding-top: 16vw;
+    padding-bottom: 32vw;
+  }
+}
+
+.folio .letter {
+  top: 18%;
+}
+.folio .letter p {
+  margin-top: 2.5vh;
+  max-width: 48ch;
+}
+.folio .cover {
+  height: max(100svh, 720px);
+}
+.folio .descend {
+  bottom: 2.2%;
+}
+@media (min-width: 761px) {
+  .world .ridges {
+    top: 7%;
+    height: 93%;
+  }
+  .world .sun {
+    left: 56%;
+    width: min(35vw, 64svh);
+  }
+  .world .walker {
+    translate: 0 0.7%;
+  }
+}
+@media (max-width: 760px) {
+  .folio .cover {
+    height: max(100svh, 780px);
+  }
+  .folio .letter {
+    top: 12%;
+  }
+
+  .world .walker {
+    height: 75%;
+    top: 25%;
+    left: 12%;
+  }
+  .world .sun {
+    top: 46%;
+    width: min(51vw, 28svh);
+  }
+  .world .moon {
+    top: 44%;
+  }
+}
+.folio .trail {
+  width: 100%;
+  height: clamp(52px, 7vw, 108px);
+  display: block;
+  pointer-events: none;
+}
+.folio #work h2 {
+  border: none;
+  padding-bottom: 0;
+}
+.folio .entry {
+  padding: 3vw 0;
+}
+.folio .entry + .entry {
+  border: 0;
+}
+.folio .freeze {
+  position: absolute;
+  right: max(6%, (100% - 1260px)/2);
+  bottom: calc(2.2% - 10px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.folio .freeze:hover,
+.folio .descend:hover {
+  color: var(--blue);
+}
+.folio:has(article):before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 55vh;
+  background: url(/desert/night.webp) center top/cover;
+  mask-image: linear-gradient(black, transparent);
+}
+.folio article .trail {
+  margin: 2rem 0;
+}
+.folio article h1 {
+  color: #ffdfab;
+}
+.folio .thumper {
+  position: absolute;
+  right: calc(max(6%, (100% - 1260px) / 2) + 56px);
+  bottom: calc(2.2% - 10px);
+  min-height: 44px;
+  cursor: pointer;
+}
+.folio .thumper:hover {
+  color: var(--blue);
+}
+.folio .thumper:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  .folio .thumper,
+  .folio .freeze {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .folio .entry {
+    padding: 22px 0 34px;
+  }
+  .world .walker {
+    left: 0;
+    transform: translateX(12%) translateY(2.2%);
+  }
+  .folio .descend,
+  .folio .freeze {
+    bottom: 14px;
+  }
+  .folio .descend {
+    line-height: 44px;
+  }
+  .folio .cover {
+    height: max(100svh, 780px);
+  }
+  .world .front {
+    height: 73%;
+    top: 25%;
+  }
+  .world .front:after {
+    content: "";
+    position: absolute;
+    top: 99%;
+    width: 100%;
+    height: 7%;
+    background: #141210;
+  }
+}
+@media (min-width: 761px) and (max-height: 719px) {
+  .folio .cover {
+    height: max(100svh, 660px);
+  }
+}
+
+.folio footer:after {
+  mask-image: linear-gradient(transparent 35%, black 72%);
+}
+.folio .cover {
+  background: #141210;
+}
+.folio .cover:after {
+  z-index: -1;
+}
+.folio .world {
+  z-index: -2;
+}
+.folio .descend {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  bottom: calc(2.2% - 10px);
+}
+.folio .freeze {
+  bottom: calc(2.2% - 10px);
+}
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+  .world .sun {
+    top: 26%;
+    width: 40vw;
+    left: 55%;
+  }
+
+  .folio .letter {
+    top: 21%;
+  }
+}
+@media (max-width: 760px) {
+  .world .walker {
+    transform: translateX(12%) translateY(1.1%);
+  }
+  .folio .letter .signature {
+    font-size: min(8vw, 8svh, 56px);
+  }
+  .folio .letter p {
+    max-width: 42ch;
+  }
+  .folio .thumper,
+  .folio .freeze,
+  .folio .descend {
+    bottom: 5px;
+  }
+}
+@media (max-width: 350px) {
+  .folio .letter p {
+    font-size: 15px;
+  }
+  .world .moon {
+    left: 72%;
+    top: 44%;
+  }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  .folio .letter p {
+    font-size: 15.5px;
+  }
+}
+.world .moon {
+  translate: calc(var(--orbit, 0) * 9px) calc(var(--orbit, 0) * -6px);
+}
+
+@media (max-width: 420px) {
+  .folio header nav {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .folio header svg {
+    width: 36px;
+  }
+}
+@media (max-width: 360px) {
+  .folio header nav {
+    gap: 8px;
+    font-size: 12px;
+  }
+  .folio header svg {
+    width: 28px;
+  }
+}
+/* Case study pictures the visitor can operate. */
+.folio .try .art[data-drag] {
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+.folio .try .controls {
+  margin-top: 20px;
+  border-block: 1px solid var(--rule);
+  padding: 20px 0;
+  font-variant-numeric: tabular-nums;
+}
+.try .controls input {
+  width: 100%;
+  display: block;
+  accent-color: #efad67;
+  margin: 8px 0;
+  height: 36px;
+  cursor: pointer;
+}
+.try .controls p {
+  margin: 0;
+}
+.try .bill {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.try .bill b {
+  display: block;
+  font-size: clamp(17px, 2vw, 26px);
+  font-weight: 500;
+}
+.try .bill span:last-child {
+  color: var(--blue);
+}
+.try .switch,
+.try .replay {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.try .replay {
+  margin-top: 8px;
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.try .switch i {
+  width: 46px;
+  height: 24px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: linear-gradient(currentColor, currentColor) 3px 50% / 16px 16px
+    no-repeat;
+  transition:
+    background-position 0.25s,
+    color 0.25s;
+}
+.try .switch[aria-checked="true"] i {
+  background-position: 25px 50%;
+  color: #efad67;
+}
+.try .posterPick {
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  cursor: pointer;
+}
+.try .posterPick:focus-visible {
+  outline: 2px solid var(--vis-accent);
+  outline-offset: 2px;
+}
+@media (max-width: 520px) {
+  .try .bill {
+    display: grid;
+    gap: 8px;
+  }
+  .try .bill span {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+}
+
+.world canvas.breach {
+  clip-path: none;
+  pointer-events: none;
+}
+
+/* The crossing: a menu that stays put, with a walker on a sand ridge. */
+html:has(.folio) {
+  scroll-padding-top: 88px;
+}
+.folio header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.folio header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background: #141210;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.folio header[data-solid]::before {
+  opacity: 1;
+}
+.folio .stops {
+  position: relative;
+  display: flex;
+  gap: inherit;
+}
+.folio header nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 44px;
+}
+.folio header nav a[aria-current] {
+  color: var(--blue);
+}
+.folio header nav a.toResume {
+  color: #efad67;
+}
+.folio header nav a.toResume:is(:hover, [aria-current]) {
+  color: var(--blue);
+}
+.stops::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  top: calc(100% + 1px);
+  height: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='6'%3E%3Cpath d='M0 4C24 1 40 1.5 56 3S84 5 96 4' fill='none' stroke='%23d85523' stroke-width='1.2'/%3E%3C/svg%3E")
+    repeat-x;
+  opacity: 0;
+  pointer-events: none;
+}
+.folio header .hiker {
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 20px;
+  height: 21px;
+  color: #ffd07a;
+  translate: calc(-50% + var(--walk, 0px)) 0;
+  transition: translate 0.12s linear;
+  view-transition-name: hiker;
+  opacity: 0;
+  pointer-events: none;
+}
+.folio header[data-walking] .stops::after,
+.folio header[data-walking] .hiker {
+  opacity: 1;
+}
+@media (max-width: 760px) {
+  html:has(.folio) {
+    scroll-padding-top: 76px;
+  }
+  .folio header nav a {
+    height: 40px;
+  }
+  .folio header .hiker {
+    bottom: -7px;
+    width: 17px;
+    height: 18px;
+  }
+}
+
+/* GitHub activity, in sand instead of green. */
+.folio .commits {
+  padding: 2vw 0 5vw;
+}
+.folio .commits > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  border-top: 1px solid var(--rule);
+  padding-top: 40px;
+}
+.folio .commits h2 {
+  padding: 0;
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 450;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.folio .commits a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--blue);
+}
+.folio .commits p {
+  margin: 8px 0 24px;
+}
+.folio .calendar > div {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
+  gap: 3px;
+}
+.folio .calendar span {
+  grid-row: 1;
+  white-space: nowrap;
+  font:
+    12px/1.6 var(--font-mono),
+    monospace;
+  color: #efad67;
+}
+.folio .calendar i {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: #2b241f;
+}
+.folio .calendar i[data-level="1"] {
+  background: #7c321a;
+}
+.folio .calendar i[data-level="2"] {
+  background: #b54b1f;
+}
+.folio .calendar i[data-level="3"] {
+  background: #ee7c32;
+}
+.folio .calendar i[data-level="4"] {
+  background: #ffd07a;
+}
+@media (max-width: 760px) {
+  /* Too narrow for a year: scroll sideways, starting at the latest week. */
+  .folio .calendar {
+    overflow-x: auto;
+    direction: rtl;
+  }
+  .folio .calendar > div {
+    direction: ltr;
+    width: 690px;
+    gap: 3px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.folio) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Projects: a demo to operate beside the facts about it. */
+.folio .entry {
+  align-items: start;
+}
+.folio .entry .try {
+  margin: 0;
+  max-width: none;
+  min-width: 0;
+}
+.folio .entry h3 {
+  margin-top: 0;
+}
+.folio .hint {
+  margin-top: 12px;
+  color: #cdbfae;
+}
+.folio .jump:hover span {
+  translate: 4px 0;
+}
+.facts {
+  margin: 28px 0 0;
+}
+.facts div {
+  display: grid;
+  grid-template-columns: 8.5em 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+.facts dt {
+  color: #efad67;
+}
+.facts dd {
+  margin: 0;
+}
+.folio .facts {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.try .views {
+  display: flex;
+  gap: 24px;
+  margin-top: 8px;
+}
+.folio .try .views button {
+  min-height: 44px;
+  font: inherit;
+  color: inherit;
+  border-bottom: 2px solid transparent;
+}
+.folio .try .views button[aria-pressed="true"] {
+  border-color: #efad67;
+}
+.try .controls[hidden] {
+  display: none !important;
+}
+@media (max-width: 420px) {
+  .facts div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+.try .art > div {
+  height: 100%;
+}
+@media (max-width: 760px) {
+  .folio .entry {
+    align-items: stretch;
+  }
+}

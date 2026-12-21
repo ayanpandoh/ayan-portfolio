@@ -1,0 +1,402 @@
+.journey {
+  position: relative;
+  margin: 0 calc(50% - 50vw);
+}
+.panorama {
+  position: relative;
+  isolation: isolate;
+  padding: 6vh max(6%, (100% - 1260px)/2);
+}
+.career .journey .label {
+  margin: 0;
+  padding: 0;
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #91d7e8;
+  font-weight: 450;
+}
+.career .stop {
+  margin: 45px 0;
+  max-width: 700px;
+}
+.career .stop h2 {
+  padding: 0;
+  margin: 9px 0 12px;
+  font-size: clamp(44px, 5.5vw, 84px);
+  font-weight: 540;
+}
+.career .stop h3 {
+  font-size: clamp(18px, 1.6vw, 24px);
+  letter-spacing: -0.025em;
+  font-weight: 550;
+}
+.career .stop ul {
+  margin-top: 16px;
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.46;
+  max-width: 57ch;
+}
+.career .waypoints,
+.career .vista,
+.career .marks,
+.career .eclipse {
+  display: none;
+}
+.career .plain {
+  color: #91d7e8;
+  border: 1px solid;
+  border-radius: 2px;
+  padding: 10px 16px;
+  background: #141210d9;
+  position: absolute;
+  right: 6%;
+  top: 6vh;
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 640px) {
+  .animated.journey {
+    height: 340svh;
+  }
+  .animated .panorama {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    padding-top: max(98px, 14svh);
+    box-sizing: border-box;
+    background: #141210;
+  }
+  .animated .journeyCopy {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .animated .stop {
+    margin: 0;
+    position: absolute;
+    top: clamp(44px, 7svh, 85px);
+    width: 62%;
+    opacity: 0;
+  }
+  .animated .stop.currentStop {
+    opacity: 1;
+    animation: approach 0.38s ease-out both;
+  }
+  @keyframes approach {
+    from {
+      opacity: 0.25;
+      translate: 32px 0;
+    }
+  }
+  @media (max-width: 760px) {
+    @keyframes approach {
+      from {
+        opacity: 0.25;
+        translate: 0 18px;
+      }
+    }
+  }
+  .animated .vista {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: url(/desert/night.webp) center/100% 100%;
+    mask-image: linear-gradient(transparent, black 16%);
+  }
+  .animated .marks {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  /* Each stop is a small thumper on the ridge, its company marked below. */
+  .marks button {
+    --tall: 26px;
+    --logo: 20px;
+    position: absolute;
+    translate: -50% calc(var(--tall) * -0.94);
+    width: 44px;
+    height: 56px;
+    padding: 0;
+    pointer-events: auto;
+  }
+  .marks .here {
+    --tall: 30px;
+    --logo: 24px;
+  }
+  .rig {
+    position: absolute;
+    top: 0;
+    left: calc(50% - var(--tall) / 4);
+    width: calc(var(--tall) / 2);
+    height: var(--tall);
+    filter: brightness(0.7);
+    transition: filter 0.25s;
+  }
+  .marks .passed .rig,
+  .marks .here .rig,
+  .marks button:hover .rig {
+    filter: none;
+  }
+  .rig img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .rig .weight {
+    animation: thump 1.3s infinite;
+  }
+  .marks button:nth-child(2) .weight {
+    animation-delay: -0.45s;
+  }
+  .marks button:nth-child(3) .weight {
+    animation-delay: -0.9s;
+  }
+  .rig .crest-mark {
+    inset: auto;
+    left: calc(50% - var(--logo) / 2);
+    top: calc(100% + 4px);
+    width: var(--logo);
+    height: auto;
+    border-radius: 3px;
+    filter: grayscale(1) contrast(2.1) sepia(0.8) saturate(1.5) brightness(0.9);
+  }
+  .marks button::after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: calc(var(--tall) * 0.94 - 4px);
+    height: 8px;
+    border: 1px solid #ffda87;
+    border-radius: 50%;
+    opacity: 0;
+  }
+  .marks .here::after {
+    animation: ripple 1.3s ease-out infinite;
+  }
+  .marks button:nth-child(2)::after {
+    animation-delay: -0.45s;
+  }
+  .marks button:nth-child(3)::after {
+    animation-delay: -0.9s;
+  }
+  /* Slow lift, brief hang, hard strike on the collar. */
+  @keyframes thump {
+    0% {
+      translate: 0 12%;
+      animation-timing-function: ease-out;
+    }
+    70% {
+      translate: 0 0;
+    }
+    82% {
+      translate: 0 0;
+      animation-timing-function: cubic-bezier(0.7, 0, 1, 1);
+    }
+    100% {
+      translate: 0 12%;
+    }
+  }
+  @keyframes ripple {
+    from {
+      scale: 0.4;
+      opacity: 0.9;
+    }
+    to {
+      scale: 1.6;
+      opacity: 0;
+    }
+  }
+  .vista > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .vista .far {
+    background: url(/desert/ridges.webp) center/100% 100%;
+    transform: translateX(calc(-5% * var(--travel, 0)));
+    width: 106%;
+    top: 4%;
+  }
+  .vista .near {
+    width: 123%;
+    transform: translateX(calc(-18% * var(--travel, 0)));
+    background:
+      url(/desert/front.webp) center/100% 100%,
+      url(/desert/crest.webp) center/100% 100%,
+      url(/desert/distance.webp) center/100% 100%;
+  }
+  .vista:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url(/desert/paper.webp);
+    mix-blend-mode: soft-light;
+    opacity: 0.5;
+  }
+  .animated .eclipse {
+    display: block;
+    position: absolute;
+    top: 19%;
+    right: 9%;
+    width: min(24vw, 39svh);
+    aspect-ratio: 1;
+    background: url(/desert/sun.webp) center/contain;
+    transform: translateY(calc(14% * var(--travel, 0)));
+    border-radius: 50%;
+    color: #351408;
+  }
+  .eclipse span {
+    font-size: clamp(15px, 2vw, 28px);
+    letter-spacing: 0.02em;
+  }
+  .eclipse:hover {
+    filter: brightness(1.1);
+  }
+  .animated .plain {
+    top: max(98px, 14svh);
+  }
+  .animated .waypoints {
+    position: absolute;
+    bottom: 0;
+    height: 10%;
+    width: 88%;
+    left: 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .waypoints button {
+    min-height: 44px;
+    text-shadow: 0 1px 4px #000;
+  }
+  .waypoints button[aria-current],
+  .waypoints button:hover {
+    color: #91d7e8;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  @media (max-width: 760px) {
+    .animated .panorama {
+      padding-top: 84px;
+    }
+    .animated .marks {
+      top: 28%;
+    }
+    .marks button {
+      --tall: 19px;
+      --logo: 18px;
+    }
+    .marks .here {
+      --tall: 23px;
+      --logo: 22px;
+    }
+    .animated .plain {
+      top: 80px;
+      font-size: 14px;
+    }
+    .animated .stop {
+      width: 100%;
+      top: 42px;
+    }
+    .animated .stop h2 {
+      font-size: clamp(31px, 8.7vw, 49px);
+    }
+    .animated .stop h3 {
+      font-size: 17px;
+    }
+    .animated .stop ul {
+      font-size: 16px;
+      line-height: 1.38;
+      margin-top: 10px;
+    }
+    .animated .eclipse {
+      width: 19vw;
+      top: 58%;
+      right: 12%;
+      transform: translateY(-12%);
+    }
+    .animated .vista {
+      top: 28%;
+      background-size: 180% 100%;
+    }
+    .animated .vista:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(#141210, transparent 55%);
+    }
+    .animated .waypoints {
+      font-size: clamp(12px, 3.2vw, 16px);
+      width: 94%;
+      left: 3%;
+      height: 8%;
+    }
+    .eclipse span {
+      position: absolute;
+      right: 110%;
+      white-space: nowrap;
+      color: #ffe2ad;
+      top: 35%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 639px) {
+  .career .plain {
+    display: none;
+  }
+}
+@media (max-width: 760px) and (min-height: 640px) and (max-height: 740px) {
+  .animated .stop ul {
+    font-size: 15px;
+    line-height: 1.32;
+  }
+  .animated .eclipse {
+    top: 63%;
+    width: 14vw;
+  }
+  .animated .stop h3 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) and (min-height: 640px) {
+  .animated.journey {
+    height: 310svh;
+  }
+}
+@media (max-width: 350px) {
+  .animated .stop ul {
+    font-size: 14px;
+  }
+  .animated .eclipse {
+    top: 66%;
+  }
+}
+.career .journey:not(.animated) .stop {
+  opacity: 1;
+  transform: none;
+}
+.career .journey:not(.animated) .journeyCopy {
+  margin: auto;
+  max-width: 900px;
+}
+.career .journey:not(.animated) .stop + .stop {
+  padding-top: 40px;
+  border-top: 1px solid var(--rule);
+}
+@media (max-width: 760px) {
+  .career .journey:not(.animated) .stop h2 {
+    font-size: 36px;
+  }
+}
+.career .stop ul {
+  padding: 0;
+  list-style: none;
+}
+.career .stop li + li {
+  margin-top: 0.6em;
+}
