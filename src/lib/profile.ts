@@ -1,12 +1,49 @@
-export const roles = [
+export type Role = {
+  company: string;
+  logo: string;
+  role: string;
+  dates: string;
+  points: string[];
+  location?: string;
+  summary?: string;
+  stack?: string[];
+  stats?: { value: number; suffix?: string; label: string }[];
+  links?: { label: string; href: string }[];
+  /** ordered from the interface down to storage */
+  layers?: { name: string; does: string }[];
+};
+
+export const roles: Role[] = [
   {
     company: "Knowt",
     logo: "/logos/knowt.jpg",
-    role: "Data & Marketing Intern, College Ambassador Program Lead",
-    dates: "Sep 2024 – May 2026",
+    role: "Software Engineering Intern",
+    location: "New York, NY",
+    dates: "May 2026 – Aug 2026",
+    summary:
+      "Built the infrastructure behind Knowt's standardized exam preparation platform, enabling scalable content delivery and a unified experience across AP and SAT exams.",
     points: [
-      "Studied seasonal drops in student engagement and proposed streaks and referral incentives.",
-      "Led ambassador recruiting and onboarding at Rutgers, UC Berkeley, UW–Madison and UC Irvine.",
+      "Engineered a serverless exam processing pipeline using AWS Lambda, GraphQL and DynamoDB, powering AP and SAT preparation for a platform serving 1M+ AP students.",
+      "Led the unification of 2 exam platforms into a shared React and Next.js frontend, enabling component reuse and accelerating the development of new exam experiences.",
+      "Developed reusable assessment components supporting 3 practice modes across multiple-choice questions, free-response exercises and full-length mock exams, including 98-question digital SAT simulations.",
+    ],
+    stack: ["React", "Next.js", "AWS Lambda", "AWS AppSync", "GraphQL", "DynamoDB", "AWS"],
+    stats: [
+      { value: 1, suffix: "M+", label: "AP students on Knowt" },
+      { value: 2, label: "exam platforms unified" },
+      { value: 3, label: "practice modes" },
+      { value: 98, label: "questions per SAT mock" },
+    ],
+    links: [
+      { label: "AP Exam Hub", href: "https://knowt.com/exams/AP" },
+      { label: "SAT Exam Hub", href: "https://knowt.com/exams/SAT" },
+      { label: "knowt.com", href: "https://knowt.com" },
+    ],
+    layers: [
+      { name: "React and Next.js", does: "One shared frontend for AP and SAT, built from reusable assessment components." },
+      { name: "GraphQL on AppSync", does: "The API between the exam interface and the services behind it." },
+      { name: "AWS Lambda", does: "Serverless compute that runs the exam processing pipeline." },
+      { name: "DynamoDB", does: "The database the pipeline is built on." },
     ],
   },
   {

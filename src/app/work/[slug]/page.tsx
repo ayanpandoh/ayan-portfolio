@@ -1,7 +1,6 @@
-import { TryIt } from "../TryIt";
+import { Showcase } from "../../showcase/Showcase";
 import { Facts } from "../Facts";
 import { Header } from "../../b/Header";
-import { Trail } from "../../b/Trail";
 import { notFound } from "next/navigation";
 import { portfolioOrder as works, type Work } from "@/lib/brand";
 import { Footer } from "../../b/portfolio";
@@ -101,9 +100,8 @@ export default async function Project({ params }: Props) {
         <a href={"/#" + slug}>← All work</a>
         <h1>{w.name}</h1>
         <p>{w.desc}</p>
-        <Trail index={works.indexOf(w)} />
         <Facts work={w} />
-        <TryIt work={w} />
+        <Showcase slug={w.slug} />
         {story.map(([title, body], index) => (
           <section key={title}>
             <h2>{title}</h2>

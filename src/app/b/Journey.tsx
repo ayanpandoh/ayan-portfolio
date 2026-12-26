@@ -2,11 +2,78 @@
 import {loadBurrower,traverse,smooth} from "./burrower";
 import { useEffect, useRef, useState } from "react";
 import { roles } from "@/lib/profile";
+import { Links, RoleDetail, Stats } from "./RoleDetail";
 
-// The last bend carries on behind the distant ridge, beyond the viewport.
 const tracks = [0.13, 0.39, 0.65];
+// A brief surfacing near the first stops, then the full breach.
+const arches = [
+  { apex: 400, half: 200, peak: 0.55 },
+  { apex: 930, half: 315, peak: 2 },
+];
+// After the last role the wake leaves the ridge and runs for the horizon.
+const TURN = 0.76;
 function ridge(u: number) {
   return 794 - 98 * u + 35 * Math.sin(u * 12) - Math.max(0, u - 0.7) * 170;
+}
+// A track seen in perspective: it narrows, fades and throws less dust with distance.
+function recede(g: CanvasRenderingContext2D, far: number, t: number) {
+  if (far <= 0) return;
+  const x0 = TURN * 1600,
+    y0 = ridge(TURN);
+  const at = (s: number) => {
+    const n = 1 - s;
+    const bend = (a: number, b: number, c: number, d: number) =>
+      n * n * n * a + 3 * n * n * s * b + 3 * n * s * s * c + s * s * s * d;
+    return {
+      x: bend(x0, 1600, 1250, 1480),
+      y: bend(y0, y0 - 14, 650, 603),
+      w: 30 * n ** 1.5 + 2.5,
+    };
+  };
+  g.save();
+  // Separate slumped ridges, not one stroke, so it reads as churned sand.
+  for (let k = 0; k < 30; k++) {
+    const s = 1 - (1 - k / 30) ** 1.35;
+    if (s > far) break;
+    const p = at(s),
+      w = p.w * (1 + 0.25 * Math.sin(k * 2.4)),
+      lift = w * (0.34 + 0.16 * Math.sin(k * 1.7));
+    const x = p.x + Math.sin(k * 3.1) * w * 0.3,
+      y = p.y;
+    g.fillStyle = "#5d1c10";
+    g.globalAlpha = 0.55;
+    g.beginPath();
+    g.ellipse(x + w * 0.2, y + w * 0.14, w * 1.15, w * 0.22, -0.08, 0, Math.PI * 2);
+    g.fill();
+    g.globalAlpha = 0.95;
+    g.fillStyle = "#c4501f";
+    g.beginPath();
+    g.moveTo(x - w, y);
+    g.quadraticCurveTo(x - w * 0.15, y - lift * 1.7, x + w, y);
+    g.quadraticCurveTo(x, y + w * 0.12, x - w, y);
+    g.fill();
+    g.strokeStyle = "#ffcd7a";
+    g.lineWidth = Math.max(1, w * 0.09);
+    g.beginPath();
+    g.moveTo(x - w, y);
+    g.quadraticCurveTo(x - w * 0.15, y - lift * 1.7, x + w, y);
+    g.stroke();
+  }
+  g.globalAlpha = 1;
+  const tip = at(far);
+  for (let i = 0; i < 9; i++) {
+    const age = (t * 0.45 + i * 0.618) % 1,
+      size = tip.w * (0.5 + age * 1.1) + 4;
+    const x = tip.x - age * tip.w * 1.4 + ((i % 3) - 1) * tip.w * 0.5,
+      y = tip.y - age * (tip.w * 1.5 + 12);
+    const dust = g.createRadialGradient(x, y, 0, x, y, size);
+    dust.addColorStop(0, "#ffc271");
+    dust.addColorStop(1, "#ffc27100");
+    g.globalAlpha = (1 - age) * 0.6;
+    g.fillStyle = dust;
+    g.fillRect(x - size, y - size, size * 2, size * 2);
+  }
+  g.restore();
 }
 export function Journey() {
   const root = useRef<HTMLDivElement>(null);
@@ -53,10 +120,11 @@ export function Journey() {
       ctx.clearRect(0, 0, 1600, 1000);
       const head=cursor
       const aspect=canvas.clientWidth/canvas.clientHeight/1.6
-      const radius=Math.min(85,78/aspect)*(1-smooth((head-.8)/.28))
+      const radius=Math.min(85,78/aspect)
+      const lite=navigator.hardwareConcurrency<=4
       for(let j=0;j<5;j++){
         ctx.beginPath()
-        for(let x=0;x<=Math.min(head*1600,1600);x+=3){
+        for(let x=0;x<=Math.min(head,TURN)*1600;x+=3){
          const u=x/1600
          ctx.lineTo(x,ridge(u)+j*(6+Math.sin(u*37)*2)*(1-u))
         }
@@ -64,7 +132,9 @@ export function Journey() {
         ctx.lineWidth=j===0?2.5:1.4
         ctx.stroke()
       }
-      traverse(ctx,planes,{head:head*1600,apex:900,half:318,aspect,radius,surface:(x)=>ridge(x/1600)},time/1000,navigator.hardwareConcurrency<=4)
+      recede(ctx,Math.min(1,Math.max(0,(head-TURN)/.36)),time/1000)
+      // The body drains out of the last arch as the wake takes over.
+      traverse(ctx,planes,{head:head*1600+Math.max(0,head-TURN)*1700,apex:930,half:315,arches,joints:lite?48:60,step:lite?.27:.216,supple:1,bulge:1-smooth((head-TURN)/.08),aspect,radius,surface:(x)=>ridge(x/1600)},time/1000,lite)
       for (let i = 0; i < 160; i++) {
         ctx.globalAlpha = 0.18 + (i % 7) * 0.055;
         ctx.fillStyle = "#ffda87";
@@ -147,12 +217,26 @@ export function Journey() {
             <section key={r.company} className="stop">
               <small>{r.dates}</small>
               <h2>{r.company}</h2>
-              <h3>{r.role}</h3>
-              <ul>
-                {r.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
+              <h3>
+                {r.role}
+                {r.location && <span> · {r.location}</span>}
+              </h3>
+              {r.summary ? (
+                <>
+                  <p className="role-summary">{r.summary}</p>
+                  <Stats stats={r.stats!} run={active === i} />
+                  <div className="role-actions">
+                    <RoleDetail role={r} />
+                    <Links links={r.links!} />
+                  </div>
+                </>
+              ) : (
+                <ul>
+                  {r.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              )}
             </section>
           ))}
         </div>

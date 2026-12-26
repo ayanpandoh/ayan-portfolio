@@ -23,7 +23,7 @@ const onest = Onest({ subsets: ["latin"], variable: "--font-onest", display: "sw
 export const metadata: Metadata = {
   title: "Ayan Pandoh",
   description:
-    "Product engineer building ambitious software across machine learning, formal methods, native apps and the web.",
+    "Software engineer focused on full-stack development, cloud infrastructure and scalable systems. Computer Science and Finance at Rutgers.",
 };
 
 export const viewport: Viewport = {

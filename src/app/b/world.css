@@ -1,0 +1,464 @@
+/* One world, five chapters. Each opens on a horizon painted in the colour of
+   the ground before it, and settles into its own. */
+.folio .sky {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100lvh;
+  z-index: 0;
+  pointer-events: none;
+}
+.folio .ch {
+  margin: 0 calc(50% - 50vw);
+  padding: 0 calc(50vw - 50%);
+  background: var(--ground);
+  scroll-margin-top: 0;
+}
+.ch-work {
+  --before: #141210;
+  --glow: #3b1b13;
+  --ground: #1c1210;
+}
+.ch-skills {
+  --before: #1c1210;
+  --glow: #2c2130;
+  --ground: #10151d;
+}
+.ch-experience {
+  --before: #10151d;
+  --glow: #4b251b;
+  --ground: #17110f;
+}
+.ch-interests {
+  --before: #17110f;
+  --glow: #2c3f50;
+  --ground: #121a22;
+}
+.ch-contact {
+  --before: #121a22;
+  --glow: #202e3e;
+  --ground: #0d0e13;
+}
+.horizon {
+  margin: 0 calc(50% - 50vw);
+  background: linear-gradient(var(--before) 12%, var(--glow) 72%, var(--ground) 99%);
+}
+.horizon img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 210px;
+  object-fit: cover;
+  object-position: var(--focus, 62%) bottom;
+  pointer-events: none;
+}
+.ch-body {
+  position: relative;
+  z-index: 1;
+  padding: 3vw 0 9vw;
+}
+.folio .ch h2.chapter-title {
+  padding: 0;
+  margin: 0 0 4vw;
+  font-size: clamp(38px, 5vw, 76px);
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* The pause button stops every looping animation, not only the canvases. */
+html[data-still] .folio *,
+html[data-still] .folio *::before,
+html[data-still] .folio *::after {
+  animation-play-state: paused !important;
+}
+
+/* Projects */
+.project {
+  scroll-margin-top: 96px;
+}
+.project + .project {
+  margin-top: clamp(90px, 11vw, 170px);
+}
+.project-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 48px;
+  margin-bottom: 26px;
+}
+.folio .project h3 {
+  margin: 0;
+  font-size: clamp(34px, 4.6vw, 66px);
+  font-weight: 540;
+  letter-spacing: -0.04em;
+}
+.folio .project-head p {
+  margin: 0;
+  max-width: 48ch;
+}
+.project-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-top: 16px;
+}
+.folio .project-foot p {
+  margin: 0;
+  font-size: 15px;
+  color: #c6b6a2;
+}
+.folio .project-foot .jump {
+  min-height: 44px;
+  font-size: 17px;
+}
+
+/* Skills: a chart of constellations. */
+.folio .atlas > p {
+  max-width: 60ch;
+}
+.atlas-chart {
+  position: relative;
+  height: clamp(520px, calc(100svh - 260px), 720px);
+  margin-top: 24px;
+}
+.atlas-chart > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.atlas-lines line {
+  stroke: #e1a54d;
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+.atlas-hubs,
+.atlas .region {
+  display: contents;
+}
+.folio .atlas-chart h3 {
+  position: absolute;
+  translate: -50% -50%;
+  margin: 0;
+  white-space: nowrap;
+  font: 500 14px/1.4 "Hanken", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #91d7e8;
+}
+.folio .atlas button {
+  position: absolute;
+  translate: -50% -50%;
+  min-height: 44px;
+  white-space: nowrap;
+  font: 17px/1.2 "Hanken", sans-serif;
+  color: #d9c9b3;
+}
+.folio .atlas .star {
+  padding: 0 8px;
+  /* Lines from other stars pass behind the name. */
+  text-shadow: 0 0 3px #10151d, 0 0 3px #10151d, 0 0 6px #10151d;
+}
+/* The star sits above its name, so lines end on the point itself. */
+.folio .atlas .star::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 4px);
+  top: 3px;
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+.folio .atlas button:hover {
+  color: #fff;
+}
+.folio .atlas button[data-lit] {
+  color: #ffd07a;
+  font-weight: 640;
+}
+.folio .atlas .hub {
+  padding: 0 18px;
+  min-width: 132px;
+  border: 1px solid #f5e5cb55;
+  border-radius: 50%;
+  height: 58px;
+  background: #10151d;
+  font-weight: 560;
+}
+.folio .atlas .hub[data-lit] {
+  background: #e1a54d;
+  border-color: #e1a54d;
+  color: #17110f;
+}
+.folio .atlas-read {
+  min-height: 3.2em;
+  max-width: 70ch;
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+.atlas-read a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 900px) {
+  .atlas-chart {
+    height: auto;
+  }
+  .atlas-chart > svg {
+    display: none;
+  }
+  .atlas-hubs,
+  .atlas .region {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .atlas-hubs {
+    gap: 8px;
+  }
+  .folio .atlas-chart h3 {
+    position: static;
+    translate: none;
+    flex-basis: 100%;
+  }
+  .folio .atlas button {
+    position: relative;
+    inset: auto !important;
+    translate: none;
+  }
+  .folio .atlas .star {
+    padding: 0 0 0 16px;
+  }
+  .folio .atlas .star::before {
+    left: 0;
+    top: calc(50% - 4px);
+  }
+  .folio .atlas .hub {
+    min-width: 0;
+    height: 44px;
+  }
+  /* The answer follows the thumb. */
+  .folio .atlas-read {
+    position: sticky;
+    bottom: 0;
+    margin: 0;
+    padding: 14px 72px 14px 0;
+    background: #10151d;
+    font-size: 16px;
+  }
+}
+
+/* Personal interests: a screen set up under the cliff. */
+.interests {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 7%;
+  align-items: start;
+}
+.screen {
+  padding: 12px;
+  background: #e8d9bd;
+}
+.screen-picture {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background: var(--film);
+  transition: background 0.4s;
+}
+.screen-picture {
+  position: relative;
+  overflow: hidden;
+}
+.screen-picture svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.screen-legs {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 12%;
+  height: 44px;
+}
+.screen-legs i {
+  width: 6px;
+  background: #06090c;
+}
+.films {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 12px;
+}
+.folio .films button {
+  min-height: 44px;
+  font: inherit;
+  font-size: 17px;
+  color: inherit;
+  border-bottom: 2px solid transparent;
+}
+.folio .films button[aria-pressed="true"] {
+  border-color: #91d7e8;
+}
+.folio .interests p {
+  margin: 0 0 18px;
+}
+.folio .interests .facts {
+  margin: 28px 0;
+}
+
+/* Contact: the quiet after the walk. */
+.folio footer.ch.closing {
+  margin: 0 calc(50% - 50vw);
+  padding: 0 calc(50vw - 50%);
+  background: var(--ground);
+  gap: 0;
+  align-items: stretch;
+  overflow: visible;
+  font-size: 16px;
+}
+.folio footer.closing:before,
+.folio footer.closing:after {
+  display: none;
+}
+.folio footer.closing .ch-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 8vw 0 130px;
+}
+.folio footer.closing h2.chapter-title {
+  margin: 0;
+}
+.folio footer.closing .mail {
+  overflow-wrap: anywhere;
+}
+
+/* The map, opened from anywhere. */
+.folio .map-open {
+  position: fixed;
+  z-index: 9;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid #f5e5cb55;
+  border-radius: 4px;
+  background: #141210;
+  font: 16px "Hanken", sans-serif;
+  color: #f5e5cb;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s, visibility 0.25s;
+}
+.folio .map-open[data-away] {
+  visibility: visible;
+  opacity: 1;
+}
+.folio .map {
+  width: min(92vw, 1000px);
+  max-height: 92svh;
+  padding: 0;
+  border: 1px solid #f5e5cb55;
+  background: #141210;
+  color: #f5e5cb;
+}
+.map::backdrop {
+  background: #07060acc;
+}
+.map-sheet {
+  position: relative;
+}
+.map-art svg {
+  display: block;
+  width: 100%;
+}
+.map-sheet ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 1000 / 540;
+}
+.map-sheet li {
+  position: absolute;
+  translate: -50% -50%;
+}
+.map-sheet a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  white-space: nowrap;
+  background: #141210;
+  border: 1px solid #f5e5cb55;
+  border-radius: 3px;
+}
+.map-sheet a:hover {
+  border-color: #91d7e8;
+}
+.map-sheet a[aria-current] {
+  background: #e1a54d;
+  color: #17110f;
+}
+.folio .map-close {
+  display: block;
+  min-height: 46px;
+  margin-left: auto;
+  padding: 0 18px;
+  font: inherit;
+  color: var(--blue, #91d7e8);
+}
+
+@media (max-width: 760px) {
+  .horizon img {
+    min-height: 170px;
+  }
+  /* Icon only, so it stays clear of the timeline's names. */
+  .folio .map-open {
+    padding: 0 12px;
+    gap: 0;
+    font-size: 0;
+  }
+  .ch-body {
+    padding: 28px 0 72px;
+  }
+  .project + .project {
+    margin-top: 84px;
+  }
+  .interests {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  .map-sheet ul {
+    position: static;
+    aspect-ratio: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px;
+  }
+  .map-sheet li {
+    position: static;
+    translate: none;
+  }
+}

@@ -1,41 +1,8 @@
 "use client";
 import {loadBurrower,traverse} from "./burrower";
 import { useEffect, useRef, useState } from "react";
+import { SandTitle } from "./SandTitle";
 
-const HELLO = "Hi, I'm";
-const NAME = "Ayan!";
-const GUESSES = ["Paul Atreides", "Lisan al-Gaib"];
-// Each frame is [greeting, typed name, gray suggestion, pause before the next one].
-const frames: [string, string, string, number][] = [
-  ...Array.from({ length: HELLO.length + 1 }, (_, i): [string, string, string, number] => [HELLO.slice(0, i), "", "", i ? 85 : 500]),
-  ...GUESSES.map((guess): [string, string, string, number] => [HELLO, "", guess, 1100]),
-  [HELLO, "", "", 350],
-  ...Array.from({ length: NAME.length }, (_, i): [string, string, string, number] => [HELLO, NAME.slice(0, i + 1), "", 130]),
-];
-function Signature() {
-  const [step, setStep] = useState(0);
-  const [hello, name, guess, wait] = frames[step];
-  useEffect(() => {
-    if (step === frames.length - 1) return;
-    const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-    const timer = setTimeout(() => setStep(still ? frames.length - 1 : step + 1), still ? 0 : wait);
-    return () => clearTimeout(timer);
-  }, [step, wait]);
-  const caret = <i className="caret" />;
-  return (
-    <h1 className="signature" aria-label="Hi, I'm Ayan!">
-      <span aria-hidden>
-        {hello}
-        {hello !== HELLO && caret}
-      </span>{" "}
-      <span aria-hidden>
-        {name}
-        {hello === HELLO && caret}
-        <span className="guess">{guess}</span>
-      </span>
-    </h1>
-  );
-}
 export default function Desert({ intro }: { intro: string }) {
   const [paused, setPaused] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -184,9 +151,8 @@ export default function Desert({ intro }: { intro: string }) {
       const r=canvas.getBoundingClientRect()
       const at=(cx:number)=>((cx-r.left)/r.width)*1600
       const mobile=el.clientWidth<=760
-      // Keep the whole breach on screen; the head leans left, away from the introduction.
-      const text=el.querySelector(".letter p")!.getBoundingClientRect()
-      const low=mobile?at(0)+200:at(text.right)+260
+      // Keep the whole breach on screen.
+      const low=at(0)+(mobile?200:260)
       const high=at(document.documentElement.clientWidth)-200
       const wanted=clientX===undefined?(mobile?1010:1140):at(clientX)
       const spot=low>high?(low+high)/2:Math.min(high,Math.max(low,wanted))
@@ -267,7 +233,7 @@ export default function Desert({ intro }: { intro: string }) {
         <canvas ref={fx} width="1600" height="1000" />
       </div>
       <div className="letter">
-        <Signature />
+        <SandTitle />
         <p>{intro}</p>
       </div>
       <button
@@ -299,7 +265,7 @@ export default function Desert({ intro }: { intro: string }) {
         </svg>
       </button>
       <a className="descend" href="#work">
-        Selected work <span>↓</span>
+        Selected projects <span>↓</span>
       </a>
     </div>
   );

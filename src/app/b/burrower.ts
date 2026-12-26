@@ -15,26 +15,43 @@ type Route={
  radius:number
  aspect:number
  surface:Surface
+ // The timeline asks for more than the hero: extra surfacings, a longer body
+ // that ripples as it travels, and a way to quiet the buried bulge.
+ arches?:{apex:number;half:number;peak:number}[]
+ joints?:number
+ step?:number
+ supple?:number
+ bulge?:number
 }
 // A moving head on a buried rail with a smooth local arch. March backwards
 // by arc length rather than elapsed frames. The same geometry scrubs in reverse.
-export function spine({head,apex,half,radius:r,aspect:k,surface}:Route){
+export function spine({head,apex,half,radius:r,aspect:k,surface,arches=[{apex,half,peak:2}],joints:count=54,step=.216,supple=0}:Route){
  const at=(x:number)=>{
- const phase=(x-apex)/half
- const arch=abs(phase)<1?.5+.5*cos(phase*PI):0
- const height=r*(3.45*arch-1.45)
+ let height=-1.45*r
+ for(const a of arches){
+ const phase=(x-a.apex)/a.half
+ if(abs(phase)<1)height+=r*(a.peak+1.45)*(.5+.5*cos(phase*PI))
+ }
  return {x,y:surface(x)-height*k,height}
  }
+ // Both ripples are driven by distance travelled, so they hold still when
+ // the scroll does and run backwards when it reverses.
+ const travel=head/(r*.7)
  const joints=[]
  let x=head
- for(let i=0;i<54;i++){
+ for(let i=0;i<count;i++){
  const a=at(x),b=at(x+1)
- const tail=smooth((i-29)/24)
- const drop=tail*r*3.8
+ const tail=smooth((i-count*.54)/(count*.45))
+ const drop=tail*r*3.8-supple*r*.15*sin(i*.17-travel*.55)*smooth(i/14)
  const tangent=atan2((b.y-a.y)/k,1)
- joints.push({...a,y:a.y+drop*k,height:a.height-drop,tangent,r:r*(1-.12*tail+.026*sin(i*1.76))})
+ const swell=1+.026*sin(i*1.76)+supple*.055*sin(i*.46-travel)
+ joints.push({...a,y:a.y+drop*k,height:a.height-drop,tangent,r:r*(1-.12*tail)*swell})
  // Arc-length integration in four small steps per armor band.
- for(let j=0;j<4;j++) x-=r*.054/hypot(1,(at(x+.5).y-at(x-.5).y)/k)
+ for(let j=0;j<4;j++) x-=r*step/4/hypot(1,(at(x+.5).y-at(x-.5).y)/k)
+ }
+ if(supple)for(let i=1;i<count-1;i++){
+ const ahead=joints[i-1],behind=joints[i+1]
+ joints[i].tangent=atan2((ahead.y-behind.y)/k,ahead.x-behind.x)
  }
  return joints
 }
@@ -89,17 +106,22 @@ function spray(g:Pen,x:number,y:number,r:number,time:number,strength:number,lite
  g.restore()
 }
 export function traverse(g:Pen,planes:HTMLImageElement[],route:Route,t:number,lite:boolean){
- const {surface,head,aspect:k,radius:r}=route
+ const {surface,head,aspect:k,radius:r,supple=0,bulge=1,joints:count=54,step=.216}=route
  if(r<1)return
  const joints=spine(route)
- const buried=smooth(-joints[0].height/r)
+ const buried=smooth(-joints[0].height/r)*bulge
  const contacts=joints.filter((j,i)=>i>0&&((j.height>0)!==(joints[i-1].height>0)))
- const from=max(-20,head-r*12),to=min(1620,head+r*2)
+ const from=max(-20,head-r*(count*step+1)),to=min(1620,head+r*2)
  if(from>=to)return
  const crest=(x:number)=>{
  const d=(head-x)/r
  let lift=buried*exp(-d*d*.61)*.29
- for(const j of contacts)lift+=.23*exp(-(((x-j.x)/r)**2)*1.65)
+ for(const j of contacts){
+ const q=((x-j.x)/r)**2
+ lift+=.23*exp(-q*1.65)
+ // A wide, ragged apron where thrown sand settles around the body.
+ if(supple)lift+=exp(-q*.28)*(.13+.035*sin(x*.13+t*2)*sin(x*.047))
+ }
  return surface(x)-k*r*lift*(1+.05*sin(x*.22+t*4)+.03*cos(x*.62))
  }
  g.save()

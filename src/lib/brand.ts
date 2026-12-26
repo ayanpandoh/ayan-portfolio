@@ -11,11 +11,13 @@ export type Work = {
   details: [string, string][];
   /** says what the demo beside it is */
   caption: string;
+  /** the project's own website, used for "read more" when it has one */
+  site?: string;
 };
 
 export const brand = {
   name: "Ayan Pandoh",
-  role: "Product-minded software engineer",
+  role: "Full-stack software engineer",
   line: "Intelligent systems, consumer software and computer vision.",
   email: "ayanpandoh@gmail.com",
   linkedin: "https://www.linkedin.com/in/ayan-pandoh/",
@@ -26,6 +28,7 @@ export const works: Work[] = [
   {
     slug: "routevision",
     name: "RouteVision",
+    site: "https://routevision.dev",
     phrase: "computer vision that turns football film into spatial data",
     title: "Football film, reconstructed as space.",
     desc: "Turns football game film into player paths, so you can see how a receiver gets open.",

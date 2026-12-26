@@ -1,10 +1,10 @@
 import { Header } from "./Header";
-import { Trail } from "./Trail";
-import { Fragment } from "react";
 import Desert from "./Desert";
-import { Contributions } from "./Contributions";
-import { TryIt } from "../work/TryIt";
-import { Facts } from "../work/Facts";
+import { Sky } from "./Sky";
+import { Horizon } from "./Horizon";
+import { Atlas } from "./Atlas";
+import { DesertMap } from "./DesertMap";
+import { Showcase } from "../showcase/Showcase";
 import { Journey } from "./Journey";
 import { About } from "./sections/About";
 import { Contact } from "./sections/Contact";
@@ -12,39 +12,56 @@ import { portfolioOrder } from "@/lib/brand";
 import "./b.css";
 import "./interior.css";
 import "./journey.css";
-const LINE_2 =
-  "Studying Computer Science and Finance at Rutgers, with an interest in software engineering, artificial intelligence and bringing ideas to life. Outside of technology, I have a soft spot for movies, food and spending time with friends!";
+import "./world.css";
 export default function Home() {
   return (
     <main className="folio" id="top">
+      <Sky />
       <Header />
-      <Desert intro={LINE_2} />
-      <section id="work">
-        <h2>Selected work</h2>
-        <p className="hint">Each project has a demo you can try.</p>
-        {portfolioOrder.map((w, i) => (
-          <Fragment key={w.slug}>
-            <Trail index={i} />
-            <div className="entry" id={w.slug}>
-              <TryIt work={w} film={w.slug === "routevision"} />
-              <div>
+      <Desert intro="I study computer science and finance at Rutgers, and I build full-stack software and cloud infrastructure." />
+      <section id="work" className="ch ch-work">
+        <Horizon name="canyon" />
+        <div className="ch-body">
+          <h2 className="chapter-title">Selected projects</h2>
+          {portfolioOrder.map((w) => (
+            <div className="project" id={w.slug} key={w.slug}>
+              <div className="project-head">
                 <h3>{w.name}</h3>
                 <p>{w.desc}</p>
-                <Facts work={w} />
-                <a className="jump" href={"/work/" + w.slug}>
-                  Read how {w.name} works <span>→</span>
-                </a>
+              </div>
+              <Showcase slug={w.slug} />
+              <div className="project-foot">
+                <p>Built with {w.details.find(([label]) => label === "Built with")![1]}</p>
+                {w.site ? (
+                  <a className="jump" href={w.site} target="_blank" rel="noreferrer">
+                    Read more at {new URL(w.site).hostname} <span>↗</span>
+                  </a>
+                ) : (
+                  <a className="jump" href={"/work/" + w.slug}>
+                    Read how {w.name} works <span>→</span>
+                  </a>
+                )}
               </div>
             </div>
-          </Fragment>
-        ))}
+          ))}
+        </div>
       </section>
-      <Contributions />
-      <section id="experience" className="career">
-        <Journey />
+      <section id="skills" className="ch ch-skills">
+        <Horizon name="plateau" />
+        <div className="ch-body">
+          <h2 className="chapter-title">Technical atlas</h2>
+          <Atlas />
+        </div>
+      </section>
+      <section id="experience" className="career ch ch-experience">
+        <Horizon name="front" />
+        <div className="ch-body">
+          <Journey />
+        </div>
       </section>
       <About />
       <Contact />
+      <DesertMap />
     </main>
   );
 }

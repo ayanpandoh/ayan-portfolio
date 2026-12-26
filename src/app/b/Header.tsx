@@ -6,6 +6,7 @@ import { published } from "@/lib/journal";
 
 const stops = [
   ["work", "Work"],
+  ["skills", "Skills"],
   ["experience", "Experience"],
   ["about", "About"],
   ["contact", "Contact"],
@@ -14,7 +15,7 @@ const stops = [
 export function Header() {
   const path = usePathname();
   const home = path === "/" || path === "/b";
-  // Case studies walk the stretch from Work to Experience, one leg each.
+  // Case studies walk on from Work, a quarter of a leg each.
   const project = portfolioOrder.findIndex((w) => path === "/work/" + w.slug);
   const host = home || project >= 0 ? 0 : -1;
   const ref = useRef<HTMLElement>(null);
@@ -138,8 +139,7 @@ export function Header() {
         {published.length > 0 && <a href="/journal">Journal</a>}
         <a
           className="toResume"
-          href="/resume"
-          aria-current={path === "/resume" ? "page" : undefined}
+          href="/Ayan_Pandoh.pdf"
         >
           Résumé
         </a>

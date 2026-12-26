@@ -48,7 +48,7 @@
   border: 1px solid;
   border-radius: 2px;
   padding: 10px 16px;
-  background: #141210d9;
+  background: #17110fd9;
   position: absolute;
   right: 6%;
   top: 6vh;
@@ -64,7 +64,7 @@
     overflow: hidden;
     padding-top: max(98px, 14svh);
     box-sizing: border-box;
-    background: #141210;
+    background: #17110f;
   }
   .animated .journeyCopy {
     position: relative;
@@ -112,18 +112,18 @@
   }
   /* Each stop is a small thumper on the ridge, its company marked below. */
   .marks button {
-    --tall: 26px;
-    --logo: 20px;
+    --tall: 40px;
+    --logo: 30px;
     position: absolute;
     translate: -50% calc(var(--tall) * -0.94);
-    width: 44px;
-    height: 56px;
+    width: 48px;
+    height: 80px;
     padding: 0;
     pointer-events: auto;
   }
   .marks .here {
-    --tall: 30px;
-    --logo: 24px;
+    --tall: 48px;
+    --logo: 36px;
   }
   .rig {
     position: absolute;
@@ -264,8 +264,8 @@
     position: absolute;
     bottom: 0;
     height: 10%;
-    width: 88%;
     left: 6%;
+    right: max(6%, 140px);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -288,12 +288,12 @@
       top: 28%;
     }
     .marks button {
-      --tall: 19px;
-      --logo: 18px;
+      --tall: 27px;
+      --logo: 22px;
     }
     .marks .here {
-      --tall: 23px;
-      --logo: 22px;
+      --tall: 33px;
+      --logo: 27px;
     }
     .animated .plain {
       top: 80px;
@@ -328,13 +328,14 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(#141210, transparent 55%);
+      background: linear-gradient(#17110f, transparent 55%);
     }
     .animated .waypoints {
       font-size: clamp(12px, 3.2vw, 16px);
-      width: 94%;
       left: 3%;
-      height: 8%;
+      right: 70px;
+      bottom: 16px;
+      height: 46px;
     }
     .eclipse span {
       position: absolute;
@@ -399,4 +400,372 @@
 }
 .career .stop li + li {
   margin-top: 0.6em;
+}
+
+/* The engineering role: summary, numbers, links and a fuller view. */
+.career .stop h3 span {
+  font-weight: 400;
+  color: #d9c6ae;
+}
+.career .stop .role-summary {
+  margin: 14px 0 0;
+  max-width: 58ch;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.45;
+}
+.role-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 22px;
+  max-width: 640px;
+  margin: 20px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+.role-stats b {
+  display: block;
+  font-size: clamp(30px, 3.2vw, 46px);
+  font-weight: 250;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #e1a54d;
+}
+.role-stats span {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: #e4d5c0;
+}
+.role-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin-top: 16px;
+}
+.folio .role-open {
+  min-height: 44px;
+  padding: 8px 16px;
+  color: #17110f;
+  background: #e1a54d;
+  border-radius: 2px;
+  font-weight: 600;
+  transition: background 0.25s;
+}
+.folio .role-open:hover {
+  background: #f5e5cb;
+}
+.role-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+}
+.role-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #91d7e8;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-shadow: 0 1px 4px #000;
+}
+.role-links a:hover {
+  color: #f5e5cb;
+}
+/* Only the stop on screen can be clicked or tabbed to. */
+.animated .stop.currentStop :is(.role-actions) {
+  pointer-events: auto;
+}
+.animated .stop:not(.currentStop) :is(a, button) {
+  visibility: hidden;
+}
+html:has(.role-view[open]) {
+  overflow: hidden;
+}
+/* The detail view sits inside a stop, so undo the timeline's list and click rules. */
+.career .stop .role-view {
+  pointer-events: auto;
+}
+.career .stop .role-view ul,
+.career .stop .role-stats {
+  max-width: none;
+  padding-left: 0;
+}
+.career .stop .role-view li,
+.career .stop .role-stats li {
+  margin: 0;
+}
+.career .stop .role-view .role-points {
+  margin-top: 24px;
+}
+.career .stop .role-view .role-points li + li {
+  margin-top: 12px;
+}
+.career .stop .role-stats {
+  max-width: 640px;
+  margin-top: 20px;
+}
+.role-actions .role-links a {
+  padding: 0 12px;
+  background: #17110fe6;
+  border-radius: 2px;
+  text-shadow: none;
+}
+.role-actions .role-links {
+  gap: 8px;
+}
+.role-view {
+  width: min(760px, calc(100vw - 24px));
+  max-height: calc(100svh - 24px);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #f5e5cb;
+  background: #17110f;
+  border: 1px solid #e1a54d66;
+  border-radius: 3px;
+}
+.role-view::backdrop {
+  background: #0b0807cc;
+}
+.role-view[open] {
+  animation: role-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes role-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+.role-sheet {
+  padding: clamp(20px, 4vw, 40px);
+}
+.role-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.folio .role-view h2 {
+  margin: 0;
+  font-size: clamp(34px, 5vw, 52px);
+}
+.folio .role-view .role-top p {
+  margin: 6px 0 0;
+  font-size: 16px;
+}
+.folio .role-close {
+  min-height: 44px;
+  padding: 8px 14px;
+  color: #91d7e8;
+  border: 1px solid;
+  border-radius: 2px;
+}
+.folio .role-view h3 {
+  margin: 30px 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.role-points {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.5;
+}
+.role-points li + li {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+.role-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.role-tags li {
+  padding: 5px 11px;
+  font-size: 14px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  transition: color 0.25s, border-color 0.25s;
+}
+.role-tags li:hover {
+  color: #91d7e8;
+  border-color: #91d7e8;
+}
+.role-layers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+.folio .role-layers button {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 52px;
+  padding: 8px;
+  font-size: 14px;
+  line-height: 1.25;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  transition: color 0.25s, border-color 0.25s, background 0.25s;
+}
+.folio .role-layers button[aria-pressed="true"] {
+  color: #17110f;
+  background: #e1a54d;
+  border-color: #e1a54d;
+}
+.folio .role-layers button:hover {
+  border-color: #e1a54d;
+}
+/* A grain of sand runs down each link, interface to storage. */
+.role-layers span + span::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 22px;
+  border-top: 1px dashed #e1a54d99;
+}
+.role-layers > span {
+  position: relative;
+}
+.role-layers span + span::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 2px);
+  left: -24px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f5e5cb;
+  opacity: 0;
+}
+.folio .role-view .role-does {
+  min-height: 3em;
+  margin: 12px 0 0;
+  font-size: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .role-layers span + span::after {
+    animation: grain 2.4s linear infinite;
+  }
+  .role-layers span:nth-child(3)::after {
+    animation-delay: 0.8s;
+  }
+  .role-layers span:nth-child(4)::after {
+    animation-delay: 1.6s;
+  }
+}
+@keyframes grain {
+  0% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  33% {
+    opacity: 1;
+    translate: 21px 0;
+  }
+  34%,
+  100% {
+    opacity: 0;
+  }
+}
+@media (max-width: 760px) {
+  .role-stats {
+    gap: 8px 10px;
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+  .role-stats span {
+    font-size: 11px;
+  }
+  .career .stop .role-summary {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.38;
+  }
+  .role-actions {
+    margin-top: 8px;
+    gap: 2px 18px;
+  }
+  .role-links {
+    gap: 0 18px;
+    font-size: 14px;
+  }
+  .role-actions .role-links {
+    gap: 6px;
+  }
+  .role-actions .role-links a {
+    padding: 0 8px;
+  }
+  .career .stop .role-stats {
+    margin-top: 12px;
+  }
+  .role-layers {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .folio .role-layers button {
+    min-height: 44px;
+  }
+  .role-layers span + span::before {
+    top: auto;
+    bottom: 100%;
+    left: 50%;
+    width: 0;
+    height: 16px;
+    border-top: 0;
+    border-left: 1px dashed #e1a54d99;
+  }
+  .role-layers span + span::after {
+    top: -18px;
+    left: calc(50% - 2px);
+  }
+  @keyframes grain {
+    0% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    33% {
+      opacity: 1;
+      translate: 0 14px;
+    }
+    34%,
+    100% {
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  .animated .role-summary {
+    display: none;
+  }
+}
+.role-stats {
+  text-shadow: 0 1px 4px #17110f, 0 0 10px #17110f;
+}
+@media (max-width: 760px) {
+  .role-stats b {
+    font-size: 26px;
+  }
+  .role-actions .role-links {
+    gap: 4px;
+    font-size: 13px;
+  }
+  .role-actions .role-links a {
+    padding: 0 5px;
+  }
+}
+/* Short screens keep the numbers and links clear of the dunes. */
+@media (min-width: 761px) and (max-height: 740px) {
+  .animated .role-summary {
+    display: none;
+  }
 }
