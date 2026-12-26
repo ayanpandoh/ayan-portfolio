@@ -18,7 +18,7 @@ export default function Home() {
     <main className="folio" id="top">
       <Sky />
       <Header />
-      <Desert intro="I study computer science and finance at Rutgers, and I build full-stack software and cloud infrastructure." />
+      <Desert intro="I study Computer Science and Finance at Rutgers, building full-stack software and cloud infrastructure." />
       <section id="work" className="ch ch-work">
         <Horizon name="canyon" />
         <div className="ch-body">
