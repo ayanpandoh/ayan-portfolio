@@ -90,6 +90,28 @@ export function MarginGuard() {
               ? `Yes. At ${num(found.first)} requests the contract bills ${usd(contract(found.first))} and the code bills ${usd(billedBy(found.first, from))}. ${found.count === 1 ? "It is the only wrong quantity." : `${num(found.count)} quantities are wrong.`}`
               : "No. All 1,000,001 quantities agree. Your browser checked each one; MarginGuard proves it without listing them."}
         </p>
+        {found && found.count > 0 && (
+          <div className="mg-invoice">
+            <table>
+              <caption>The invoice at {num(found.first)} requests</caption>
+              <tbody>
+                <tr>
+                  <th scope="row">The code charges</th>
+                  <td>{num(found.first)} × {usd(billedBy(found.first, from) / found.first)}</td>
+                  <td>{usd(billedBy(found.first, from))}</td>
+                </tr>
+                <tr>
+                  <th scope="row">The contract allows</th>
+                  <td>{num(found.first)} × {usd(contract(found.first) / found.first)}</td>
+                  <td>{usd(contract(found.first))}</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              Press <b>&gt; 1000</b> above, then check again, to see the corrected line agree everywhere.
+            </p>
+          </div>
+        )}
       </div>
 
       <figure>

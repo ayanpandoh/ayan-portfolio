@@ -10,6 +10,12 @@ const config: NextConfig = {
       destination: "/#" + id,
       permanent: false,
     })),
+    // Earlier design drafts, kept in the source but no longer pages of their own.
+    ...["/a", "/b", "/c", "/showcase", "/archive/:path*"].map((source) => ({
+      source,
+      destination: "/",
+      permanent: false,
+    })),
     { source: "/resume", destination: "/Ayan_Pandoh.pdf", permanent: false },
   ],
 };

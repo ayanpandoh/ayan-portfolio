@@ -2,8 +2,9 @@
 import {loadBurrower,traverse} from "./burrower";
 import { useEffect, useRef, useState } from "react";
 import { SandTitle } from "./SandTitle";
+import { brand } from "@/lib/brand";
 
-export default function Desert({ intro }: { intro: string }) {
+export default function Desert() {
   const [paused, setPaused] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const creature = useRef<HTMLCanvasElement>(null);
@@ -60,8 +61,8 @@ export default function Desert({ intro }: { intro: string }) {
       el.style.setProperty("--depth", String(p));
       const mobile = el.clientWidth <= 760;
       const aspect=canvas.clientWidth/canvas.clientHeight/1.6
-      const radius=Math.min(mobile?116:105,(mobile?78:108)/aspect)
-      const center=mobile?1010:1140
+      const ground=(x:number)=>(mobile?812:712)+45*Math.sin(x/277-.28)+p*36
+      const {radius,center,clear}=room(mobile,aspect,ground)
       const half=mobile?345:365
       // Travel right to left. The cycle seam lies beyond both viewport edges.
       let head=((t*98+360*p-cycle.current)%3150)-180
@@ -73,7 +74,7 @@ export default function Desert({ intro }: { intro: string }) {
         const run=(2*half+450)/190
         if(age<.5)shown=1-age/.5
         else if(age<.5+run){
-          apex=1600-call.spot
+          apex=1600-Math.max(call.spot,clear)
           head=apex-half-150+(age-.5)*190
           shown=Math.min(1,(age-.5)/.4,(.5+run-age)/.4)
         }else{
@@ -84,7 +85,6 @@ export default function Desert({ intro }: { intro: string }) {
         }
       }
       creature.current!.style.opacity=String(shown)
-      const ground=(x:number)=>(mobile?812:712)+45*Math.sin(x/277-.28)+p*36
       plate!.clearRect(0,0,1600,1000)
       plate!.save()
       plate!.translate(1600,0);plate!.scale(-1,1)
@@ -121,7 +121,30 @@ export default function Desert({ intro }: { intro: string }) {
         }
       }
       ctx.restore()
-      if(thump.current)stake(thump.current.spot,ground(1600-thump.current.spot),t-thump.current.at)
+      if(thump.current){
+        const spot=Math.max(thump.current.spot,clear)
+        stake(spot,ground(1600-spot),t-thump.current.at)
+      }
+    }
+    // The worm never rises behind the introduction. It surfaces beside the text
+    // where there is room, and otherwise stays small enough to pass under it.
+    function room(mobile:boolean,aspect:number,ground:(x:number)=>number){
+      let radius=Math.min(mobile?116:105,(mobile?78:108)/aspect)
+      let center=mobile?1010:1140
+      let clear=0
+      const box=canvas.getBoundingClientRect()
+      const copy=[...el.querySelectorAll(".letter .intro, .letter .actions")].map(e=>e.getBoundingClientRect())
+      if(copy.length){
+        const right=(Math.max(...copy.map(r=>r.right))-box.left)/box.width*1600
+        const bottom=(Math.max(...copy.map(r=>r.bottom))-box.top)/box.height*1000
+        const edge=(document.documentElement.clientWidth-box.left)/box.width*1600
+        const reach=radius*2.3
+        if(edge-right>=reach*2){
+          clear=right+reach
+          center=Math.min(edge-reach,Math.max(center,clear))
+        }else radius=Math.min(radius,Math.max(36,(ground(1600-center)-bottom)/(3.1*aspect)))
+      }
+      return {radius,center,clear}
     }
     function stake(x:number,y:number,age:number){
       if(age>3.2)return
@@ -234,7 +257,24 @@ export default function Desert({ intro }: { intro: string }) {
       </div>
       <div className="letter">
         <SandTitle />
-        <p>{intro}</p>
+        <p className="role">
+          Software Engineer <span>open to Summer 2027 internships</span>
+        </p>
+        <p className="fields">
+          <span>AI Systems</span> <span>Computer Vision</span> <span>Backend Engineering</span>
+        </p>
+        <p className="intro">
+          I study Computer Science and Finance at Rutgers University. Previously, I built exam
+          infrastructure at <a href="#experience">Knowt</a> and evaluated AI agents at{" "}
+          <a href="#experience">Blockhouse Capital</a>. Now I’m building tools that verify billing
+          software and turn football footage into player-tracking data.
+        </p>
+        <div className="actions">
+          <a className="primary" href="#work">View projects</a>
+          <a href="/Ayan_Pandoh.pdf">Résumé</a>
+          <a href={brand.github} target="_blank" rel="noreferrer">GitHub</a>
+          <a href={brand.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
       </div>
       <button
         className="thumper"
@@ -264,8 +304,8 @@ export default function Desert({ intro }: { intro: string }) {
           />
         </svg>
       </button>
-      <a className="descend" href="#work">
-        Selected projects <span>↓</span>
+      <a className="descend" href="#experience">
+        Experience <span>↓</span>
       </a>
     </div>
   );

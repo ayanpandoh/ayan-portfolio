@@ -1,29 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Host_Grotesk, Geist_Mono, Geist, Funnel_Display, Funnel_Sans, Onest } from "next/font/google";
+import { brand } from "@/lib/brand";
 import "./globals.css";
 import "./demos.css";
 
-const sans = Host_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const mono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const funnelDisplay = Funnel_Display({ subsets: ["latin"], variable: "--font-funnel-display", display: "swap" });
-const funnelSans = Funnel_Sans({ subsets: ["latin"], variable: "--font-funnel-sans", display: "swap" });
-const onest = Onest({ subsets: ["latin"], variable: "--font-onest", display: "swap" });
+const title = "Ayan Pandoh · Software Engineer";
+const description =
+  "AI systems, computer vision and backend engineering. Computer Science and Finance at Rutgers, previously at Knowt and Blockhouse Capital. Looking for Summer 2027 internships.";
 
 export const metadata: Metadata = {
-  title: "Ayan Pandoh",
-  description:
-    "Software engineer focused on full-stack development, cloud infrastructure and scalable systems. Computer Science and Finance at Rutgers.",
+  metadataBase: new URL("https://ayanpandoh.com"),
+  title,
+  description,
+  authors: [{ name: brand.name, url: "https://ayanpandoh.com" }],
+  openGraph: { type: "website", siteName: brand.name, title, description },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -34,7 +24,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable} ${geist.variable} ${funnelDisplay.variable} ${funnelSans.variable} ${onest.variable}`}>
+    <html lang="en">
+      <head>
+        <link rel="preload" href="/hanken.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body>{children}</body>
     </html>
   );

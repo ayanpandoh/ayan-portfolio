@@ -2,12 +2,13 @@
 import { useEffect, useRef, useState } from "react";
 
 const PLACES: [id: string, label: string, x: number, y: number][] = [
-  ["top", "Introduction", 9, 74],
-  ["work", "Projects", 25, 46],
-  ["skills", "Skills", 42, 24],
-  ["experience", "Experience", 58, 61],
-  ["about", "About me", 76, 36],
-  ["contact", "Contact", 91, 66],
+  ["top", "Introduction", 8, 74],
+  ["experience", "Experience", 21, 44],
+  ["work", "Projects", 36, 23],
+  ["research", "Research", 50, 61],
+  ["skills", "Skills", 63, 29],
+  ["about", "About me", 77, 55],
+  ["contact", "Contact", 91, 70],
 ];
 
 /** An illustrated map of the page: every place on it is a real link. */

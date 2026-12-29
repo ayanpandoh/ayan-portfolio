@@ -90,7 +90,12 @@ export function generateStaticParams() {
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  return { title: works.find((w) => w.slug === slug)?.name + " · Ayan Pandoh" };
+  const work = works.find((w) => w.slug === slug);
+  return {
+    title: work?.name + " · Ayan Pandoh",
+    description: work?.desc,
+    alternates: { canonical: "/work/" + slug },
+  };
 }
 export default async function Project({ params }: Props) {
   const { slug } = await params;

@@ -501,3 +501,65 @@
     padding: 6px;
   }
 }
+
+.mg-invoice {
+  flex-basis: 100%;
+  grid-column: 1 / -1;
+}
+.folio .show .mg-invoice table {
+  width: 100%;
+  max-width: 560px;
+  border-collapse: collapse;
+  text-align: left;
+}
+.mg-invoice caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 6px;
+}
+.mg-invoice th,
+.mg-invoice td {
+  padding: 8px 12px 8px 0;
+  border-top: 1px solid var(--rule);
+  font-weight: 400;
+}
+.mg-invoice td:last-child {
+  text-align: right;
+  font-weight: 600;
+  padding-right: 0;
+}
+.folio .show .mg-invoice p {
+  margin-top: 10px;
+  color: #c6b6a2;
+}
+
+.rv-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+}
+.folio .show .rv-steps button {
+  color: #c6b6a2;
+  border-bottom: 2px solid transparent;
+}
+.folio .show .rv-steps button[aria-pressed="true"] {
+  color: #fff3df;
+  border-color: #91d7e8;
+}
+.folio .show .rv-says {
+  min-height: 3em;
+  margin: 8px 0 10px;
+}
+.rv-pitch svg,
+.rv-read > * {
+  transition: opacity 0.3s;
+}
+/* Layers that the chosen stage hasn't reached yet step back. */
+.rv:is([data-stage="film"], [data-stage="detect"], [data-stage="track"]) .rv-pitch svg {
+  opacity: 0.15;
+}
+.rv:is([data-stage="film"], [data-stage="detect"], [data-stage="track"], [data-stage="field"]) .rv-read > *,
+.rv[data-stage="route"] .rv-read > :nth-child(2),
+.rv[data-stage="class"] .rv-read > :nth-child(3) {
+  opacity: 0.3;
+}

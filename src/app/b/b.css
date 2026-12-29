@@ -1,9 +1,3 @@
-@font-face {
-  font-family: "Hanken";
-  src: url("/hanken.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
 .folio {
   font-kerning: normal;
   font-optical-sizing: auto;
@@ -636,12 +630,13 @@ html:has(.folio) {
 /* Title card: the name stands in the sky over a sun rising behind the dunes. */
 .letter {
   position: absolute;
-  inset: 17% 0 auto;
+  inset: max(88px, 11svh) 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 0 6%;
   text-align: center;
+  text-shadow: 0 1px 4px #29120b;
   translate: 0 calc(var(--depth, 0) * 36svh);
   opacity: calc(1 - var(--depth, 0) * 1.5);
 }
@@ -683,22 +678,120 @@ html:has(.folio) {
   pointer-events: none;
 }
 .folio .letter p {
-  margin: 3.2svh 0 0;
-  max-width: 70ch;
-  font-size: clamp(17px, 1.5vw, 22px);
-  line-height: 1.4;
-  color: #ffedda;
+  margin: 0;
+  max-width: none;
   text-wrap: balance;
-  text-shadow: 0 1px 4px #29120b;
+}
+.folio .letter .role {
+  margin-top: 1.6svh;
+  font-size: clamp(20px, 2.1vw, 30px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fff3df;
+}
+.letter .role span {
+  margin-left: 0.5em;
+  padding-left: 0.6em;
+  border-left: 1px solid #ffedda80;
+  font-weight: 350;
+}
+.folio .letter .fields {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 26px;
+  margin-top: 1.2svh;
+  font-size: clamp(14px, 1.15vw, 16px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffd69a;
+}
+.folio .letter .intro {
+  margin-top: 1.8svh;
+  max-width: 68ch;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.5;
+  color: #ffedda;
+}
+.letter .intro a {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.letter .actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 30px;
+  margin-top: 2svh;
+  font-size: 17px;
+  font-weight: 550;
+}
+.letter .actions a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-color: #ffedda59;
+  text-underline-offset: 7px;
+  transition: text-decoration-color 0.2s;
+}
+.letter .actions a:hover {
+  text-decoration-color: #ffedda;
+}
+.letter .actions a.primary {
+  padding: 0 20px;
+  border-radius: 2px;
+  background: #f5e5cb;
+  color: #2a120b;
+  text-shadow: none;
+  text-decoration: none;
+}
+.letter .actions a.primary:hover {
+  background: #fff;
 }
 /* The sun's top edge must clear the intro sentence at every screen height. */
 .world .sun {
-  inset: 50% auto auto calc(50% - min(17vw, 27svh));
+  inset: 58.5% auto auto calc(50% - min(17vw, 27svh));
   width: min(34vw, 54svh);
+}
+@media (min-width: 761px) and (max-height: 800px) {
+  .letter {
+    top: 82px;
+  }
+  .world .sun {
+    inset: 65% auto auto calc(50% - min(17vw, 27svh));
+  }
 }
 @media (max-width: 760px) {
   .letter {
-    top: 14%;
+    top: 76px;
+  }
+  .letter .role span {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 16px;
+  }
+  .folio .letter .fields {
+    gap: 0 16px;
+    font-size: 13px;
+  }
+  .folio .letter .intro {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .letter .actions {
+    gap: 0 24px;
+  }
+  .letter .actions a.primary {
+    flex-basis: 100%;
+    justify-content: center;
+    max-width: 260px;
+    margin-bottom: 2px;
   }
   .title {
     font-size: min(13.5vw, 9svh, 84px);
@@ -709,7 +802,7 @@ html:has(.folio) {
   }
   /* The scene is wider than the phone and shifted, so this is its visible middle. */
   .world .sun {
-    top: 52%;
+    top: 68%;
     width: min(66vw, 34svh);
     left: calc((45vw + 50vw) - min(33vw, 17svh));
   }
@@ -720,18 +813,14 @@ html:has(.folio) {
 }
 @media (prefers-reduced-motion: no-preference) {
   .title .word > span {
-    animation: settle 0.5s 3.9s ease-out backwards;
+    animation: settle 0.5s 2.9s ease-out backwards;
   }
-  /* The name and subtitle must arrive even if the landscape is paused mid-way. */
-  html[data-still] .folio .letter p,
+  /* The name must arrive even if the landscape is paused mid-way. */
   html[data-still] .folio .title .word > span {
     animation-play-state: running !important;
   }
-  .folio .letter p {
-    animation: settle 0.9s 4.2s ease-out backwards;
-  }
   .folio .cover .world .sun {
-    animation: sunrise 4.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation: sunrise 3.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
   .world > :is(.ridges, .distance, .crest, .front) {
     animation: daybreak 3.6s ease-out backwards;

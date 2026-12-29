@@ -5,8 +5,8 @@ import { useEffect, useRef } from "react";
 const WORDS = ["Paul Atreides", "Lisan al-Gaib", "Ayan Pandoh"];
 const COLORS = ["#a8917a", "#c39a68", "#f8e8cc"];
 // Milliseconds at which grains set off for each word, and when the type takes over.
-const LEAVE = [0, 1300, 2500];
-const DONE = 3900;
+const LEAVE = [0, 900, 1800];
+const DONE = 2900;
 
 function Letters({ word }: { word: string }) {
   return word.split(" ").map((part) => (

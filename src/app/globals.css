@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "Hanken";
+  src: url("/hanken.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
 /* ───────────── tokens ───────────── */
 :root {
   --ground: oklch(0.985 0.002 250);
@@ -5,9 +11,11 @@
   --ink-2: oklch(0.42 0.02 265);
   --line: oklch(0.9 0.006 255);
 
+  --font-sans: "Hanken";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas;
   --font-display: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-data: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-data: var(--font-mono), monospace;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);

@@ -25,7 +25,19 @@ const AMBER = "#E1A54D", BLUE = "#91D7E8", IVORY = "#F5E5CB";
 const FIELD_W = 53.33;
 const fy = (y: number) => FIELD_W - y;
 
+const STAGES = [
+  ["all", "Everything", "All the layers at once: boxes, the receiver’s route, the field view and the route ranking."],
+  ["film", "Film", "The raw all-22 footage, before the pipeline touches it."],
+  ["detect", "Detection", "A fine-tuned YOLO11s draws a box around every player in each frame."],
+  ["track", "Tracking", "BoT-SORT links boxes across frames, so each player keeps one identity and colour."],
+  ["field", "Field", "Hand-placed landmarks give a homography that moves each player’s feet onto a top-down field."],
+  ["route", "Route", "Following one receiver from the snap leaves a path that can be measured."],
+  ["class", "Classification", "A GRU trained on NFL tracking data ranks which route this looks like so far."],
+] as const;
+type Stage = (typeof STAGES)[number][0];
+
 export function RouteVision() {
+  const [stage, setStage] = useState<Stage>("all");
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -80,9 +92,21 @@ export function RouteVision() {
       const sx = W / data.width, sy = H / data.height, fr = data.frames[f];
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, W, H);
-      g.lineWidth = 1;
-      g.strokeStyle = "rgba(245,229,203,.55)";
-      for (const r of fr.p) g.strokeRect(r[1] * sx, r[2] * sy, (r[3] - r[1]) * sx, (r[4] - r[2]) * sy);
+      if (stage === "film") return;
+      for (const r of fr.p) {
+        // From tracking onward, each box takes its team's colour and keeps its ID.
+        const tracked = stage === "track";
+        const colour = r[5] === data.meta.receiver_team ? AMBER : "#ff8a6b";
+        g.lineWidth = tracked ? 1.6 : 1;
+        g.strokeStyle = tracked ? colour : "rgba(245,229,203,.55)";
+        g.strokeRect(r[1] * sx, r[2] * sy, (r[3] - r[1]) * sx, (r[4] - r[2]) * sy);
+        if (tracked) {
+          g.fillStyle = colour;
+          g.font = "600 10px Hanken, sans-serif";
+          g.fillText(String(r[0]), r[1] * sx, r[2] * sy - 3);
+        }
+      }
+      if (stage === "detect" || stage === "track") return;
       g.strokeStyle = BLUE;
       g.lineWidth = 2.4;
       g.beginPath();
@@ -126,7 +150,7 @@ export function RouteVision() {
       ro.disconnect();
       events.forEach((e) => v.removeEventListener(e, run));
     };
-  }, [data]);
+  }, [data, stage]);
 
   const view = useMemo(() => {
     if (!data) return null;
@@ -159,7 +183,17 @@ export function RouteVision() {
     data!.cohort.bands.map((b) => `${bx(b[k][0])},${by(b[k][1])}`).join(" ");
 
   return (
-    <div className="rv" ref={box}>
+    <div className="rv" ref={box} data-stage={stage}>
+      <div className="rv-steps" role="group" aria-label="Pipeline stage">
+        {STAGES.map(([key, label]) => (
+          <button key={key} type="button" aria-pressed={stage === key} onClick={() => setStage(key)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <p className="rv-says" aria-live="polite">
+        {STAGES.find(([key]) => key === stage)![2]}
+      </p>
       <div className="rv-stage">
         <div className="rv-film">
           <video

@@ -1,0 +1,344 @@
+.crossing {
+  position: relative;
+  height: clamp(250px, 40svh, 400px);
+  margin: 0 calc(50% - 50vw) 8px;
+  overflow: hidden;
+  isolation: isolate;
+}
+/* The full illustration, hung from the bottom so only its ground shows. */
+.crossing .vista {
+  position: absolute;
+  inset: auto 0 0;
+  height: 172%;
+}
+.crossing .vista > :is(.near, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.crossing .near {
+  background:
+    url(/desert/front.webp) center/100% 100%,
+    url(/desert/crest.webp) center/100% 100%,
+    url(/desert/distance.webp) center/100% 100%;
+}
+.crossing::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 26%;
+  background: linear-gradient(transparent, #17110f);
+  pointer-events: none;
+}
+/* Each role is a small thumper on the ridge. */
+.folio .crossing .mark {
+  --tall: 46px;
+  position: absolute;
+  z-index: 1;
+  translate: -50% calc(var(--tall) * -0.94);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 64px;
+}
+.mark .rig {
+  position: relative;
+  width: calc(var(--tall) / 2);
+  height: var(--tall);
+}
+.mark .rig img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mark .name {
+  margin-top: 4px;
+  padding: 3px 9px;
+  border-radius: 2px;
+  background: #17110fe6;
+  font-size: 15px;
+  font-weight: 550;
+}
+.mark:hover .name,
+.mark:focus-visible .name {
+  background: #f5e5cb;
+  color: #17110f;
+}
+.folio .crossing .eclipse {
+  position: absolute;
+  z-index: -1;
+  top: 12%;
+  right: 9%;
+  width: clamp(70px, 9vw, 130px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url(/desert/sun.webp) center/contain;
+}
+.folio .crossing .eclipse span {
+  position: absolute;
+  right: 112%;
+  top: 40%;
+  white-space: nowrap;
+  font-size: 18px;
+  color: #ffe2ad;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mark .weight {
+    animation: thump 1.3s infinite;
+  }
+  .mark:nth-of-type(2) .weight {
+    animation-delay: -0.45s;
+  }
+  .mark:nth-of-type(3) .weight {
+    animation-delay: -0.9s;
+  }
+}
+/* Slow lift, brief hang, hard strike on the collar. */
+@keyframes thump {
+  0% {
+    translate: 0 12%;
+    animation-timing-function: ease-out;
+  }
+  70%,
+  82% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.7, 0, 1, 1);
+  }
+  100% {
+    translate: 0 12%;
+  }
+}
+
+.job {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 20px 48px;
+  padding: 44px 0;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 0;
+}
+.job:first-child {
+  border-top: 0;
+  padding-top: 12px;
+}
+.role-when img {
+  width: 44px;
+  height: 44px;
+  border-radius: 3px;
+  margin-bottom: 14px;
+}
+.folio .role-when p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #efad67;
+}
+.role-when span {
+  display: block;
+  color: #c6b6a2;
+}
+.folio .job h3 {
+  margin: 0;
+  font-size: clamp(30px, 3.4vw, 48px);
+  font-weight: 560;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.folio .job .role-title {
+  margin-top: 6px;
+  font-size: clamp(18px, 1.7vw, 22px);
+  color: #91d7e8;
+}
+.folio .job .role-summary {
+  margin-top: 16px;
+  max-width: 60ch;
+  font-size: clamp(18px, 1.6vw, 21px);
+  color: #fff3df;
+}
+.role-points {
+  margin: 14px 0 0;
+  padding-left: 1.1em;
+  max-width: 70ch;
+  font-size: 17px;
+  color: #e4d5c0;
+}
+.role-points li {
+  margin-top: 8px;
+}
+.role-points li::marker {
+  color: #e1a54d;
+}
+.folio .job .role-stack {
+  max-width: none;
+  margin-top: 18px;
+  font-size: 15px;
+  color: #c6b6a2;
+}
+.folio .job .role-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  max-width: none;
+  margin-top: 4px;
+  font-size: 16px;
+}
+.role-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: #f5e5cb59;
+}
+.role-links a:hover {
+  color: var(--blue);
+}
+
+/* Knowt: two ways into one table. */
+.folio figure.paths {
+  max-width: 760px;
+  margin: 28px 0 0;
+}
+.paths-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.folio .paths-pick button {
+  min-height: 44px;
+  font: 17px "Hanken", sans-serif;
+  color: #c6b6a2;
+  border-bottom: 2px solid transparent;
+}
+.folio .paths-pick button[aria-pressed="true"] {
+  color: #f5e5cb;
+  border-color: #e1a54d;
+}
+.paths-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: 12px 36px;
+  margin-top: 16px;
+}
+.paths-map ol {
+  grid-column: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 36px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.paths-map li,
+.folio .paths-map .store {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 62px;
+  padding: 8px 12px;
+  border: 1px solid #f5e5cb33;
+  border-radius: 3px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.3;
+  color: #c6b6a2;
+}
+/* The wire to the next stop. */
+.paths-map li::after {
+  content: "";
+  position: absolute;
+  left: calc(100% + 1px);
+  top: 50%;
+  width: 35px;
+  height: 2px;
+  background: #f5e5cb33;
+}
+.paths-map ol[data-on] li {
+  border-color: #e1a54d;
+  color: #fff3df;
+}
+.paths-map ol[data-on] li::after {
+  background: repeating-linear-gradient(90deg, #ffd07a 0 6px, transparent 6px 12px);
+}
+.folio .paths-map .store {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin: 0;
+  border-color: #e1a54d;
+  color: #fff3df;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paths-map ol[data-on] li::after {
+    animation: flow 0.8s linear infinite;
+  }
+}
+@keyframes flow {
+  to {
+    background-position: 12px 0;
+  }
+}
+.folio .paths .paths-does {
+  min-height: 3em;
+  max-width: 68ch;
+  margin-top: 14px;
+  font-size: 16px;
+}
+.folio .paths figcaption {
+  margin-top: 4px;
+  font: 14px/1.5 "Hanken", sans-serif;
+  color: #c6b6a2;
+}
+@media (max-width: 760px) {
+  .job {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 34px 0;
+  }
+  .role-when {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .role-when img {
+    margin: 0;
+  }
+  .folio .crossing .mark {
+    --tall: 32px;
+    min-width: 48px;
+  }
+  .mark .name {
+    font-size: 12px;
+    padding: 2px 6px;
+  }
+  .paths-map {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px 12px;
+  }
+  .paths-map ol {
+    grid-column: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    align-content: start;
+  }
+  .paths-map li::after {
+    left: 50%;
+    top: calc(100% + 1px);
+    width: 2px;
+    height: 27px;
+  }
+  .paths-map ol[data-on] li::after {
+    background: repeating-linear-gradient(#ffd07a 0 6px, transparent 6px 12px);
+  }
+  @keyframes flow {
+    to {
+      background-position: 0 12px;
+    }
+  }
+  .folio .paths-map .store {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 48px;
+  }
+}

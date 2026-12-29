@@ -39,14 +39,16 @@ export function About() {
             </div>
           </div>
           <div>
+            <p>Most of what I build starts with something I was already curious about.</p>
             <p>
-              Studying Computer Science and Finance at Rutgers, with an interest in software engineering,
-              artificial intelligence and bringing ideas to life. Outside of technology, I have a soft spot for
-              movies, food and spending time with friends!
+              I like movies enough to argue about their order, which is how <a href="#listed">Listed</a> started. I
+              like sports, and wanted to see what game film could tell me if it were data, so I built{" "}
+              <a href="#routevision">RouteVision</a>. Studying finance next to computer science made me ask who checks
+              that a bill matches the contract, which became <a href="#marginguard">MarginGuard</a>.
             </p>
             <p>
-              Good Will Hunting is a favorite, as are Christopher Nolan’s films. For series and universes
-              it’s {favorites[2][1].replace(", DC", " and DC")}.
+              Good Will Hunting is a favorite, as are Christopher Nolan’s films. For series and universes it’s{" "}
+              {favorites[2][1].replace(", DC", " and DC")}. The rest of the time goes to food and friends.
             </p>
             <dl className="facts">
               <div>
@@ -60,8 +62,8 @@ export function About() {
               <div>
                 <dt>Coursework</dt>
                 <dd>
-                  Data structures, computer architecture, discrete structures, statistics, data management for
-                  data science
+                  Data structures, computer architecture, discrete structures I and II, linear algebra,
+                  statistics
                 </dd>
               </div>
             </dl>

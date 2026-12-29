@@ -5,9 +5,10 @@ import { brand, portfolioOrder } from "@/lib/brand";
 import { published } from "@/lib/journal";
 
 const stops = [
-  ["work", "Work"],
-  ["skills", "Skills"],
   ["experience", "Experience"],
+  ["work", "Projects"],
+  ["research", "Research"],
+  ["skills", "Skills"],
   ["about", "About"],
   ["contact", "Contact"],
 ] as const;
@@ -15,15 +16,15 @@ const stops = [
 export function Header() {
   const path = usePathname();
   const home = path === "/" || path === "/b";
-  // Case studies walk on from Work, a quarter of a leg each.
+  // Case studies walk on from Projects, a quarter of a leg each.
   const project = portfolioOrder.findIndex((w) => path === "/work/" + w.slug);
-  const host = home || project >= 0 ? 0 : -1;
+  const host = home ? 0 : project >= 0 ? 1 : -1;
   const ref = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   // On the home page the walker waits until the cover has scrolled away.
   const [past, setPast] = useState(false);
   const [section, setSection] = useState("");
-  const walking = host === 0 && (!home || past);
+  const walking = host >= 0 && (!home || past);
 
   useEffect(() => {
     const head = ref.current!;
@@ -51,7 +52,7 @@ export function Header() {
       let at = 0;
       if (!home) {
         const read = fixed || end <= 0 ? 0 : Math.min(1, scrollY / end);
-        at = (project + read) / portfolioOrder.length;
+        at = host + (project + read) / portfolioOrder.length;
       } else if (reached >= 0) {
         const next = marks[reached + 1];
         at =
@@ -59,11 +60,14 @@ export function Header() {
             ? reached
             : reached + (scrollY - marks[reached]) / (next - marks[reached]);
       }
-      const centre = (i: number) =>
-        links[i].getBoundingClientRect().left + links[i].offsetWidth / 2;
+      // Narrow screens drop some links; the walker waits on the one before.
+      const centre = (i: number) => {
+        while (i > 0 && !links[i].offsetWidth) i--;
+        return links[i].getBoundingClientRect().left + links[i].offsetWidth / 2;
+      };
       const from = centre(Math.floor(at));
       const x = from + (centre(Math.ceil(at)) - from) * (at - Math.floor(at));
-      head.style.setProperty("--walk", x - centre(0) + "px");
+      head.style.setProperty("--walk", x - centre(host) + "px");
     }
     const queue = () => {
       if (!frame) frame = requestAnimationFrame(place);

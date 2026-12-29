@@ -1,190 +1,221 @@
 "use client";
-import { Fragment, useState } from "react";
-import { portfolioOrder } from "@/lib/brand";
+import { useState } from "react";
 
-type Slug = (typeof portfolioOrder)[number]["slug"];
-type Skill = { name: string; at: [number, number]; in: Slug[]; note?: string; knowt?: boolean };
+type Place = "marginguard" | "routevision" | "listed" | "flowstate" | "knowt" | "blockhouse" | "blueprint";
 
-const L: Slug = "listed", R: Slug = "routevision", M: Slug = "marginguard", F: Slug = "flowstate";
-const ALL = [L, R, M, F];
-const NONE = "On my résumé. None of the four projects here is built on it.";
-
-/** Where each project sits on the chart, in percent. */
-const HUBS: Record<Slug, [number, number]> = {
-  listed: [38, 45],
-  routevision: [62, 45],
-  marginguard: [62, 63],
-  flowstate: [38, 63],
+/** Where each place sits in the little constellation. */
+const PLACES: Record<Place, { name: string; at: [number, number] }> = {
+  knowt: { name: "Knowt", at: [44, 26] },
+  blockhouse: { name: "Blockhouse", at: [128, 14] },
+  blueprint: { name: "Blueprint", at: [216, 34] },
+  marginguard: { name: "MarginGuard", at: [176, 82] },
+  routevision: { name: "RouteVision", at: [236, 126] },
+  listed: { name: "Listed", at: [70, 96] },
+  flowstate: { name: "Flowstate", at: [134, 138] },
 };
 
-const REGIONS: { name: string; at: [number, number]; skills: Skill[] }[] = [
-  {
-    name: "Languages",
-    at: [50, 4],
-    skills: [
-      { name: "Java", at: [17, 14], in: [], note: NONE },
-      { name: "Swift", at: [27, 23], in: [L, F] },
-      { name: "TypeScript", at: [38, 14], in: [L, R, M] },
-      { name: "Python", at: [50, 24], in: [R, M] },
-      { name: "JavaScript", at: [62, 14], in: [], note: NONE },
-      { name: "SQL", at: [73, 23], in: [R, M] },
-      { name: "C", at: [83, 14], in: [], note: NONE },
-      { name: "C++", at: [92, 23], in: [], note: NONE },
+type Skill = { name: string; uses?: Partial<Record<Place, string>> };
+
+const GROUPS: [string, Skill[]][] = [
+  [
+    "Languages",
+    [
+      {
+        name: "Python",
+        uses: {
+          marginguard: "The verifier, command line tool, API and benchmark scripts.",
+          routevision: "The video pipeline, route models and API.",
+        },
+      },
+      {
+        name: "TypeScript",
+        uses: {
+          listed: "The Lambda handlers and the CDK infrastructure.",
+          marginguard: "The web app around the verifier.",
+          routevision: "The React front end.",
+        },
+      },
+      {
+        name: "Swift",
+        uses: { listed: "The iOS app.", flowstate: "The whole Mac app." },
+      },
+      {
+        name: "SQL",
+        uses: {
+          routevision: "Postgres tables that track video processing jobs.",
+          marginguard: "SQLite storage behind the verification service.",
+        },
+      },
+      { name: "C" },
+      { name: "C++" },
+      { name: "Java" },
+      { name: "JavaScript" },
+      { name: "HTML/CSS" },
     ],
-  },
-  {
-    name: "Interfaces",
-    at: [12, 33],
-    skills: [
-      { name: "SwiftUI", at: [17, 42], in: [L, F] },
-      { name: "React", at: [9, 52], in: [R, M], knowt: true },
-      { name: "Next.js", at: [18, 61], in: [M], knowt: true },
-      { name: "Tailwind CSS", at: [10, 70], in: [R, M] },
+  ],
+  [
+    "Frontend and mobile",
+    [
+      {
+        name: "React",
+        uses: {
+          knowt: "The shared frontend for AP and SAT exams, with reusable practice components.",
+          marginguard: "The web app that runs a check and shows the counterexample.",
+          routevision: "The interface for uploading and reviewing plays.",
+        },
+      },
+      {
+        name: "Next.js",
+        uses: {
+          knowt: "AP and SAT exam interfaces moved onto one Next.js frontend.",
+          marginguard: "The live demo.",
+        },
+      },
+      {
+        name: "SwiftUI",
+        uses: { listed: "Logging, head-to-head ranking and the friends feed.", flowstate: "Timer, history and camera screens." },
+      },
+      { name: "Tailwind CSS", uses: { marginguard: "Styling for the web app.", routevision: "Styling for the front end." } },
     ],
-  },
-  {
-    name: "Cloud and data",
-    at: [13, 79],
-    skills: [
-      { name: "AWS", at: [25, 80], in: [L], knowt: true },
-      { name: "Supabase", at: [36, 76], in: [L, R] },
-      { name: "Lambda", at: [20, 89], in: [L], knowt: true },
-      { name: "DynamoDB", at: [31, 94], in: [L], knowt: true },
-      { name: "GraphQL", at: [41, 95], in: [], knowt: true },
-      { name: "AppSync", at: [31, 85], in: [], knowt: true },
-      { name: "API Gateway", at: [41, 86], in: [L] },
-      { name: "Cognito", at: [10, 94], in: [L] },
+  ],
+  [
+    "Backend and APIs",
+    [
+      { name: "FastAPI", uses: { marginguard: "The verification API.", routevision: "Upload and analysis endpoints." } },
+      { name: "Node.js", uses: { listed: "The runtime for one Lambda per API route." } },
+      { name: "GraphQL", uses: { knowt: "The exam interface retrieves questions through a GraphQL API." } },
+      { name: "AppSync", uses: { knowt: "Served that GraphQL API between the interface and DynamoDB." } },
+      { name: "API Gateway", uses: { listed: "17 routes, each behind a Cognito token check." } },
     ],
-  },
-  {
-    name: "Vision and verification",
-    at: [85, 33],
-    skills: [
-      { name: "PyTorch", at: [82, 41], in: [R, M] },
-      { name: "OpenCV", at: [92, 50], in: [R] },
-      { name: "YOLO", at: [80, 57], in: [R] },
-      { name: "BoT-SORT", at: [90, 65], in: [R] },
-      { name: "Z3", at: [79, 73], in: [M] },
-      { name: "Hypothesis", at: [91, 80], in: [M] },
-      { name: "LLM evaluation", at: [81, 89], in: [M] },
+  ],
+  [
+    "Cloud and databases",
+    [
+      {
+        name: "AWS Lambda",
+        uses: { knowt: "A serverless pipeline that processes exam questions.", listed: "The backend for every API route." },
+      },
+      {
+        name: "DynamoDB",
+        uses: { knowt: "Stores the questions the exam interface reads.", listed: "7 tables, with a feed that avoids full scans." },
+      },
+      { name: "Cognito", uses: { listed: "Sign in and request authorization." } },
+      { name: "AWS CDK", uses: { listed: "All of the infrastructure, defined in code." } },
+      { name: "PostgreSQL", uses: { routevision: "Job records, through Supabase." } },
+      { name: "MySQL" },
     ],
-  },
-  {
-    name: "Tools",
-    at: [58, 78],
-    skills: [
-      { name: "Git", at: [53, 87], in: ALL },
-      { name: "GitHub", at: [61, 93], in: ALL },
-      { name: "Figma", at: [66, 85], in: [], note: "My design fellowship at Rutgers Blueprint runs on it." },
+  ],
+  [
+    "Machine learning and computer vision",
+    [
+      {
+        name: "PyTorch",
+        uses: { routevision: "The GRU route classifier and the detector.", marginguard: "Running the 3B model in the repair study." },
+      },
+      { name: "YOLO11", uses: { routevision: "A football fine-tuned detector for players in each frame." } },
+      { name: "BoT-SORT", uses: { routevision: "Tracking with camera motion compensation." } },
+      { name: "OpenCV", uses: { routevision: "Optical flow, homography and video handling." } },
+      { name: "NumPy and Pandas", uses: { routevision: "Turning tracking coordinates into route features." } },
+      { name: "AVFoundation", uses: { flowstate: "The camera session for the phone visibility experiment." } },
+      {
+        name: "LLM evaluation",
+        uses: {
+          marginguard: "Comparing kinds of feedback on 327 faulty programs.",
+          blockhouse: "Evaluating 40+ agent deployments a week against accounting tasks.",
+        },
+      },
     ],
-  },
+  ],
+  [
+    "Testing and verification",
+    [
+      { name: "Z3", uses: { marginguard: "Fallback and cross-check for my own decision procedure." } },
+      { name: "pytest", uses: { marginguard: "The test suite, and the regression tests it exports.", routevision: "Pipeline and API tests." } },
+      { name: "Hypothesis", uses: { marginguard: "Property tests of the verifier on generated contracts." } },
+      { name: "Test case design", uses: { blockhouse: "Cases drawn from small-business accounting work, used to trace agent failures." } },
+    ],
+  ],
+  [
+    "Developer tools",
+    [
+      {
+        name: "Git and GitHub",
+        uses: { marginguard: "Public repository with its history.", routevision: "Public repository.", listed: "Version control.", flowstate: "Version control." },
+      },
+      { name: "GitHub Actions", uses: { marginguard: "CI, and an action that checks billing code in a pull request." } },
+      { name: "Figma", uses: { blueprint: "Wireframes for a Pinterest feature." } },
+    ],
+  ],
 ];
 
-const SKILLS = REGIONS.flatMap((r) => r.skills);
-const nameOf = (slug: Slug) => portfolioOrder.find((w) => w.slug === slug)!.name;
-const pos = ([x, y]: [number, number]) => ({ left: x + "%", top: y + "%" });
+const SKILLS = GROUPS.flatMap(([, skills]) => skills);
+const href = (p: Place) => "#" + p;
 
 export function Atlas() {
-  const [picked, pick] = useState<{ skill: string } | { project: Slug }>({ skill: "Python" });
-  const skill = "skill" in picked ? SKILLS.find((s) => s.name === picked.skill)! : null;
-  const project = "project" in picked ? picked.project : null;
-  const used = project ? SKILLS.filter((s) => s.in.includes(project)) : [];
-  const lit = (s: Skill) => (skill ? s === skill : used.includes(s));
-  const hubLit = (slug: Slug) => (skill ? skill.in.includes(slug) : slug === project);
-  const lines = skill ? skill.in.map((slug) => [skill, slug] as const) : used.map((s) => [s, project!] as const);
+  const [name, setName] = useState("Python");
+  const skill = SKILLS.find((s) => s.name === name)!;
+  const uses = Object.entries(skill.uses ?? {}) as [Place, string][];
+  const lit = new Set(uses.map(([p]) => p));
 
   return (
     <div className="atlas">
-      <p>Choose a technology to see where I’ve used it, or a project to see what it’s made of.</p>
-      <div className="atlas-chart">
-        <svg className="atlas-ground" viewBox="0 0 1200 720" preserveAspectRatio="none" aria-hidden>
-          <g fill="none" stroke="#91d7e8" strokeOpacity=".16" vectorEffect="non-scaling-stroke">
-            {[110, 210, 330, 470].map((r) => (
-              <ellipse key={r} cx="600" cy="390" rx={r * 1.25} ry={r * 0.72} />
-            ))}
-            <path d="M600 20V700M40 390H1160" strokeDasharray="2 9" />
-            <path d="M40 610C260 520 340 700 560 640S900 700 1160 560M60 650C280 570 380 730 590 680S940 720 1150 620" />
-            <path d="M60 120C240 60 330 160 520 90S900 40 1140 140" />
-          </g>
-          <g stroke="#e1a54d" strokeOpacity=".5">
-            {Array.from({ length: 61 }, (_, i) => (
-              <path key={i} d={`M${i * 20} 0v${i % 5 ? 5 : 10}M${i * 20} 720v${i % 5 ? -5 : -10}`} />
-            ))}
-          </g>
-        </svg>
-        <svg className="atlas-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
-          {lines.map(([s, slug]) => (
-            <line key={s.name + slug} x1={s.at[0]} y1={s.at[1]} x2={HUBS[slug][0]} y2={HUBS[slug][1]} pathLength="1" />
-          ))}
-        </svg>
-        <div className="atlas-hubs" role="group" aria-label="Projects">
-          {portfolioOrder.map((w) => (
-            <button
-              key={w.slug}
-              type="button"
-              className="hub"
-              style={pos(HUBS[w.slug])}
-              aria-pressed={project === w.slug}
-              data-lit={hubLit(w.slug) || undefined}
-              onClick={() => pick({ project: w.slug })}
-            >
-              {w.name}
-            </button>
+      <p>Choose a technology to see where I’ve used it.</p>
+      <div className="atlas-body">
+        <div>
+          {GROUPS.map(([group, skills]) => (
+            <div key={group} className="atlas-group">
+              <h3>{group}</h3>
+              <div role="group" aria-label={group}>
+                {skills.map((s) => (
+                  <button
+                    key={s.name}
+                    type="button"
+                    aria-pressed={s.name === name}
+                    data-bare={s.uses ? undefined : true}
+                    onClick={() => setName(s.name)}
+                  >
+                    {s.name}
+                  </button>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
-        {REGIONS.map((r) => (
-          <div key={r.name} className="region" role="group" aria-label={r.name}>
-            <h3 style={pos(r.at)}>{r.name}</h3>
-            {r.skills.map((s) => (
-              <button
-                key={s.name}
-                type="button"
-                className="star"
-                style={pos(s.at)}
-                aria-pressed={skill === s}
-                data-lit={lit(s) || undefined}
-                onClick={() => pick({ skill: s.name })}
-              >
-                {s.name}
-              </button>
-            ))}
-          </div>
-        ))}
-      </div>
-      <p className="atlas-read" aria-live="polite">
-        {skill ? (
-          <>
-            <b>{skill.name}.</b>{" "}
-            {skill.in.length === 0 ? (
-              skill.note
+        <aside className="sighting">
+          <svg viewBox="0 0 290 158" aria-hidden>
+            {uses.map(([p], i) =>
+              uses.slice(i + 1).map(([q]) => (
+                <line key={p + q} x1={PLACES[p].at[0]} y1={PLACES[p].at[1]} x2={PLACES[q].at[0]} y2={PLACES[q].at[1]} />
+              )),
+            )}
+            {(Object.keys(PLACES) as Place[]).map((p) => {
+              const [x, y] = PLACES[p].at;
+              return (
+                <g key={p} data-lit={lit.has(p) || undefined}>
+                  <circle cx={x} cy={y} r={lit.has(p) ? 4.5 : 2} />
+                  <text x={x} y={y + 16}>
+                    {PLACES[p].name}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+          <div aria-live="polite">
+            <h3>{name}</h3>
+            {uses.length === 0 ? (
+              <p>On my résumé. None of the work on this page is built on it.</p>
             ) : (
-              <>
-                Used in{" "}
-                {skill.in.map((slug, i) => (
-                  <Fragment key={slug}>
-                    {i > 0 && (i === skill.in.length - 1 ? " and " : ", ")}
-                    <a href={"#" + slug}>{nameOf(slug)}</a>
-                  </Fragment>
+              <ul>
+                {uses.map(([p, what]) => (
+                  <li key={p}>
+                    <a href={href(p)}>{PLACES[p].name}</a> {what}
+                  </li>
                 ))}
-                .
-              </>
+              </ul>
             )}
-            {skill.knowt && (
-              <>
-                {" "}
-                Part of my software engineering internship at <a href="#experience">Knowt</a>.
-              </>
-            )}
-          </>
-        ) : (
-          <>
-            <b>
-              <a href={"#" + project}>{nameOf(project!)}</a>.
-            </b>{" "}
-            {used.map((s) => s.name).join(", ")}.
-          </>
-        )}
-      </p>
+          </div>
+        </aside>
+      </div>
     </div>
   );
 }

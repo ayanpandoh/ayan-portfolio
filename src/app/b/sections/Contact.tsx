@@ -6,6 +6,7 @@ export function Contact() {
       <Horizon name="rest" />
       <div className="ch-body">
         <h2 className="chapter-title">Get in touch</h2>
+        <p>I’m looking for software engineering internships for Summer 2027.</p>
         <a className="mail" href={"mailto:" + brand.email}>
           {brand.email} ↗
         </a>

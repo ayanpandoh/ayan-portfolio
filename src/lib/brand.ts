@@ -88,4 +88,4 @@ export const works: Work[] = [
   },
 ];
 
-export const portfolioOrder = [works[0], works[1], works[3], works[2]];
+export const portfolioOrder = [works[1], works[0], works[2], works[3]];
