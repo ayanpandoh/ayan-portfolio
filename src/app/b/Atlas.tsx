@@ -24,7 +24,7 @@ const REGIONS: { name: string; at: [number, number]; skills: Skill[] }[] = [
     skills: [
       { name: "Java", at: [17, 14], in: [], note: NONE },
       { name: "Swift", at: [27, 23], in: [L, F] },
-      { name: "TypeScript", at: [38, 14], in: [L, R] },
+      { name: "TypeScript", at: [38, 14], in: [L, R, M] },
       { name: "Python", at: [50, 24], in: [R, M] },
       { name: "JavaScript", at: [62, 14], in: [], note: NONE },
       { name: "SQL", at: [73, 23], in: [R, M] },
@@ -37,9 +37,9 @@ const REGIONS: { name: string; at: [number, number]; skills: Skill[] }[] = [
     at: [12, 33],
     skills: [
       { name: "SwiftUI", at: [17, 42], in: [L, F] },
-      { name: "React", at: [9, 52], in: [R], knowt: true },
-      { name: "Next.js", at: [18, 61], in: [], note: "This portfolio is built with it.", knowt: true },
-      { name: "Tailwind CSS", at: [10, 70], in: [R] },
+      { name: "React", at: [9, 52], in: [R, M], knowt: true },
+      { name: "Next.js", at: [18, 61], in: [M], knowt: true },
+      { name: "Tailwind CSS", at: [10, 70], in: [R, M] },
     ],
   },
   {

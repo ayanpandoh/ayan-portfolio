@@ -41,6 +41,11 @@ export default function Home() {
                     Read how {w.name} works <span>→</span>
                   </a>
                 )}
+                {w.live && (
+                  <a className="jump" href={w.live} target="_blank" rel="noreferrer">
+                    Try {w.name} live <span>↗</span>
+                  </a>
+                )}
               </div>
             </div>
           ))}

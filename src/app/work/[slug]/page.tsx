@@ -46,15 +46,19 @@ const stories: Record<Work["slug"], string[][]> = {
     marginguard: [
         [
           "An example bug",
-          "Suppose a contract gives you 1,000 free units, then charges two cents per unit through 50,000. An AI-generated implementation drops the rate to 1.5 cents at 30,000 instead. At 43,600 units the contract says $852. The code says $784. That $68 difference is a reproducible counterexample.",
+          "A contract charges $0.10 a request up to and including 1,000 requests, and $0.08 for every request above that. The code switches to the lower rate at 1,000 instead. Every bill is right except one: at exactly 1,000 requests the customer owes $100.00 and pays $80.00. A test that tries 999 and 1,001 passes.",
         ],
         [
-          "How the solver finds it",
-          "MarginGuard represents pricing rules in a typed language. It asks a symbolic solver whether any allowed usage produces a different bill under the implementation and the independent specification. A satisfying assignment gives the exact usage to replay. An unsatisfiable result establishes agreement within the modeled domain.",
+          "How it decides",
+          "The contract and the code both become pricing functions of one whole number, compared in exact fraction arithmetic. My own decision procedure does the proving, with Z3 as a second opinion. Submitted code is parsed and interpreted, never run. When the two differ, you get the smallest wrong quantity, the largest overcharge or undercharge and how many quantities are affected.",
         ],
         [
-          "Changes that don’t affect the bill",
-          "A changed rule can still produce the right invoice for every permitted input. MarginBench includes those equivalent variants so that a verifier has to distinguish a textual change from a financial error.",
+          "Five answers, one pass",
+          "A check ends as verified, failed, unsupported, timed out or inconclusive. Only verified passes a build. Multiple meters, loops, databases, taxes and floating point are outside what it covers.",
+        ],
+        [
+          "Where it runs",
+          "There’s a command line tool, a GitHub Action, a pytest export, an HTTP API, a Python SDK and a web app. The contract side covers graduated, volume, per-unit and package prices, along with allowances, discounts, minimums, recurring fees, rounding and amendments. The code side can be a restricted Python function, a Stripe Price or a rate card.",
         ],
     ],
     flowstate: [
@@ -137,17 +141,32 @@ export default async function Project({ params }: Props) {
           </figure>
         )}
         {slug === "marginguard" && (
-          <section>
-            <h2>Results</h2>
-          <p>
-            In the{" "}
-            <a href="/verifier-summary.json">
-              <u>oracle verifier run</u>
-            </a>
-            , MarginGuard caught all 805 incorrect variants and flagged none of
-            the 75 equivalent ones. One decision required exhaustive evaluation.
-          </p>
-          </section>
+          <>
+            <section>
+              <h2>Testing the engine</h2>
+              <p>
+                I generated 10,000 contracts with 20,000 programs and compared every answer with brute-force pricing. It found all 7,824 wrong programs and raised no false alarm on the 12,176 correct ones, with a median check of 3 ms. The contracts are synthetic, so this tests the implementation and says nothing about how often real billing code is wrong. Careful boundary tests found 94% of the same faults.
+              </p>
+            </section>
+            <section>
+              <h2>Do counterexamples help a model repair code?</h2>
+              <p>
+                MarginBench 2.0 has 5,834 faulty and 878 correct billing programs. On 327 faulty ones, I gave a 3B model (Qwen2.5-Coder) different kinds of feedback and counted the programs proven correct at the end: 139 with the verifier’s counterexample, 138 with boundary tests, 118 with example tests, 118 with self-review and 59 with one answer and no feedback.
+              </p>
+              <p>
+                Counterexamples beat example tests (corrected p = .002). There was no detectable difference from boundary tests, and the lead over self-review wasn’t significant after correction (p = .059).
+              </p>
+              <p>
+                <a href="https://github.com/ayanpandoh/MarginGuard/blob/main/docs/REPORT.md"><u>Read the report</u></a>
+                {" · "}
+                <a href="https://huggingface.co/datasets/apandoh2/MarginBench"><u>Dataset</u></a>
+                {" · "}
+                <a href="https://github.com/ayanpandoh/MarginGuard"><u>Source</u></a>
+                {" · "}
+                <a href={w.live}><u>Try it live</u></a>
+              </p>
+            </section>
+          </>
         )}
       </article>
       <Footer />

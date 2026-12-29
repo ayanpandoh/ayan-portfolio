@@ -13,6 +13,8 @@ export type Work = {
   caption: string;
   /** the project's own website, used for "read more" when it has one */
   site?: string;
+  /** a running app to try, linked beside the written page */
+  live?: string;
 };
 
 export const brand = {
@@ -43,24 +45,25 @@ export const works: Work[] = [
   {
     slug: "marginguard",
     name: "MarginGuard",
+    live: "https://marginguard-seven.vercel.app",
     phrase: "pricing logic with mathematical guarantees",
-    title: "Pricing logic with a proof attached.",
-    desc: "Checks AI-written billing code against the pricing contract and finds the usage where they disagree.",
+    title: "Billing code, checked at every quantity.",
+    desc: "Proves that billing code charges what the contract says, or gives you the exact invoice where it doesn’t.",
     facts: ["Formal verification", "Z3"],
     question: "Can AI-written pricing logic be proven correct?",
     details: [
-      ["How it works", "Writes the contract as typed pricing rules, then asks the Z3 solver for any usage that produces a different bill."],
-      ["Result", "Caught all 805 incorrect pricing variants, with no false alarms on 75 equivalent ones."],
-      ["Built with", "Python, Z3"],
+      ["How it works", "Reads the contract and the billing code as pricing functions, compares them over every quantity and proves a suggested fix before showing it."],
+      ["Result", "Found all 7,824 wrong programs and raised no false alarm on 12,176 correct ones, in a test on generated contracts."],
+      ["Built with", "Python, Z3, FastAPI, Next.js"],
     ],
-    caption: "Example contract. The two prices split after 30,000 units.",
+    caption: "Example contract. The code is wrong at exactly one quantity.",
   },
   {
     slug: "listed",
     name: "Listed",
     phrase: "a consumer film network on serverless AWS",
     title: "A taste graph for film and television.",
-    desc: "A film and TV app where you rank what you’ve watched by picking between two titles at a time.",
+    desc: "A film and TV app where you rank what you’ve watched by picking between two titles at a time. It’s my passion project, and I’m working on it for the long term.",
     facts: ["Social discovery", "AWS"],
     question: "What does a ranking built from head-to-head choices look like?",
     details: [
@@ -85,4 +88,4 @@ export const works: Work[] = [
   },
 ];
 
-export const portfolioOrder = [works[2], works[0], works[1], works[3]];
+export const portfolioOrder = [works[0], works[1], works[3], works[2]];
