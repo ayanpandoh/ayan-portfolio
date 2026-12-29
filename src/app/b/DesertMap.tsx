@@ -1,14 +1,53 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-const PLACES: [id: string, label: string, x: number, y: number][] = [
-  ["top", "Introduction", 8, 74],
-  ["experience", "Experience", 21, 44],
-  ["work", "Projects", 36, 23],
-  ["research", "Research", 50, 61],
-  ["skills", "Skills", 63, 29],
-  ["about", "About me", 77, 55],
-  ["contact", "Contact", 91, 70],
+type Stop = [id: string, label: string];
+const PLACES: [id: string, label: string, x: number, y: number, within?: Stop[]][] = [
+  ["top", "Introduction", 9, 83],
+  [
+    "experience",
+    "Experience",
+    20,
+    7,
+    [
+      ["knowt", "Knowt"],
+      ["blockhouse", "Blockhouse Capital"],
+      ["blueprint", "Rutgers Blueprint"],
+    ],
+  ],
+  [
+    "work",
+    "Projects",
+    47,
+    7,
+    [
+      ["marginguard", "MarginGuard"],
+      ["routevision", "RouteVision"],
+      ["listed", "Listed"],
+      ["flowstate", "Flowstate"],
+    ],
+  ],
+  ["research", "Research", 71, 30],
+  ["skills", "Technical Skills", 49, 79],
+  ["about", "About", 75, 62],
+  ["contact", "Contact", 91, 83],
+];
+/** Every stop in reading order, for marking where you are. */
+const ORDER = [
+  "top",
+  "experience",
+  "knowt",
+  "blockhouse",
+  "blueprint",
+  "work",
+  "marginguard",
+  "routevision",
+  "listed",
+  "flowstate",
+  "research",
+  "skills",
+  "about",
+  "contact",
 ];
 
 /** An illustrated map of the page: every place on it is a real link. */
@@ -25,13 +64,19 @@ export function DesertMap() {
   }, []);
 
   const open = () => {
-    const passed = PLACES.filter(([id]) => {
+    const passed = ORDER.filter((id) => {
       const el = document.getElementById(id);
       return el && el.getBoundingClientRect().top < innerHeight * 0.5;
     });
-    setHere(passed.at(-1)?.[0] ?? "top");
+    setHere(passed.at(-1) ?? "top");
     dialog.current!.showModal();
   };
+
+  const link = (id: string, label: string) => (
+    <a href={"#" + id} aria-current={here === id ? "location" : undefined} onClick={() => dialog.current!.close()}>
+      {label}
+    </a>
+  );
 
   return (
     <>
@@ -79,11 +124,16 @@ export function DesertMap() {
             </svg>
           </div>
           <ul>
-            {PLACES.map(([id, label, x, y]) => (
-              <li key={id} style={{ left: x + "%", top: y + "%" }}>
-                <a href={"#" + id} aria-current={here === id ? "location" : undefined} onClick={() => dialog.current!.close()}>
-                  {label}
-                </a>
+            {PLACES.map(([id, label, x, y, within]) => (
+              <li key={id} style={{ left: x + "%", top: y + "%" }} data-group={within && true}>
+                {link(id, label)}
+                {within && (
+                  <ul>
+                    {within.map(([sid, name]) => (
+                      <li key={sid}>{link(sid, name)}</li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>

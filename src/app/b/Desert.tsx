@@ -264,14 +264,14 @@ export default function Desert() {
           <span>AI Systems</span> <span>Computer Vision</span> <span>Backend Engineering</span>
         </p>
         <p className="intro">
-          I study Computer Science and Finance at Rutgers University. Previously, I built exam
-          infrastructure at <a href="#experience">Knowt</a> and evaluated AI agents at{" "}
-          <a href="#experience">Blockhouse Capital</a>. Now I’m building tools that verify billing
-          software and turn football footage into player-tracking data.
+          I’m a Computer Science and Finance student at Rutgers. I built exam infrastructure at{" "}
+          <a href="#knowt">Knowt</a> and evaluated AI agents at <a href="#blockhouse">Blockhouse Capital</a>. Now
+          I’m exploring software verification and computer vision through <a href="#marginguard">MarginGuard</a> and{" "}
+          <a href="#routevision">RouteVision</a>.
         </p>
         <div className="actions">
           <a className="primary" href="#work">View projects</a>
-          <a href="/Ayan_Pandoh.pdf">Résumé</a>
+          <a href="/Ayan_Pandoh.pdf">Resume</a>
           <a href={brand.github} target="_blank" rel="noreferrer">GitHub</a>
           <a href={brand.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
         </div>

@@ -3,14 +3,33 @@ import { Showcase } from "../showcase/Showcase";
 import { FlowstateStudy } from "./FlowstateStudy";
 import { ListedStudy } from "./ListedStudy";
 import { MarginStudy } from "./MarginStudy";
+import { Proof } from "./Proof";
 import { RouteStudy } from "./RouteStudy";
 
 const GITHUB = "https://github.com/ayanpandoh/";
 
-const MORE: Record<Work["slug"], { problem: string; stack: string; links: [string, string][] }> = {
+type Detail = {
+  problem: string;
+  stack: string;
+  links: [string, string][];
+  /** what the expandable part holds */
+  open: string;
+  proof?: [string, string][];
+  note?: string;
+};
+
+const MORE: Record<Work["slug"], Detail> = {
   marginguard: {
     problem:
-      "A pricing contract and the code that bills it can disagree at a single quantity, and tests usually step right over it. MarginGuard checks the code against the contract at every quantity and hands back the exact wrong invoice.",
+      "MarginGuard checks whether billing software charges exactly what a pricing contract specifies. When it finds a discrepancy, it produces the incorrect invoice and generates a regression test.",
+    open: "How it works, benchmarks and the repair study",
+    proof: [
+      ["7,824 / 7,824", "faulty programs caught"],
+      ["0", "false positives in 12,176 correct ones"],
+      ["476", "faults that boundary tests missed"],
+      ["2.9 ms", "median check"],
+    ],
+    note: "Measured on 20,000 synthetic programs, which is not the same as real billing code.",
     stack: "Python, Z3, FastAPI, Next.js, pytest, GitHub Actions",
     links: [
       ["Live demo", "https://marginguard-seven.vercel.app"],
@@ -21,7 +40,14 @@ const MORE: Record<Work["slug"], { problem: string; stack: string; links: [strin
   },
   routevision: {
     problem:
-      "Game film shows how a receiver gets open, but none of it is data. RouteVision finds the players, follows them from frame to frame and places them on the field, so a route can be measured and named.",
+      "Game film shows how a receiver gets open, but none of it is data. RouteVision finds the players, follows them from frame to frame and estimates where they are on the field. A separate classifier names routes from NFL tracking data.",
+    open: "Tracker comparison and route classifier",
+    proof: [
+      ["7 → 17", "frames in the median track"],
+      ["63.1%", "accuracy on 5,309 held-out routes"],
+      ["12", "route types"],
+    ],
+    note: "Tracking was measured on one video clip. The classifier was evaluated separately, on NFL tracking data rather than video. The baseline of 7 is ByteTrack with its low-score pass off; with it on, 10.",
     stack: "Python, PyTorch, YOLO11, BoT-SORT, OpenCV, FastAPI, React",
     links: [
       ["routevision.dev", "https://routevision.dev"],
@@ -32,13 +58,19 @@ const MORE: Record<Work["slug"], { problem: string; stack: string; links: [strin
   },
   listed: {
     problem:
-      "I can tell you which of two movies I’d rather watch again far more easily than whether one is a 7 or an 8. Listed builds your ranking from that easier question, then uses friends’ lists to find what to watch next. It’s my passion project, and I’m working on it for the long term.",
+      "I can tell you which of two movies I’d rather watch again far more easily than whether one is a 7 or an 8. Listed builds your ranking from that easier question, predicts a score for what you haven’t seen and shows what friends are watching.",
+    open: "Ranking, predictions and the AWS backend",
+    proof: [
+      ["3", "rated logs before the first prediction"],
+      ["17", "authenticated API routes"],
+    ],
     stack: "SwiftUI, TypeScript, AWS CDK, Lambda, DynamoDB, Cognito, API Gateway",
     links: [["How it works", "/work/listed"]],
   },
   flowstate: {
     problem:
       "A study timer knows how long you sat down for. It doesn’t know when you picked up your phone. Flowstate is a Mac study timer, and an experiment in whether a camera can tell the difference without recording anything.",
+    open: "Try the pickup concept (simulated, not built yet)",
     stack: "Swift, SwiftUI, SwiftData, AVFoundation, AppKit",
     links: [["The design", "/work/flowstate"]],
   },
@@ -46,7 +78,7 @@ const MORE: Record<Work["slug"], { problem: string; stack: string; links: [strin
 
 export function Project({ work }: { work: Work }) {
   const { slug, name } = work;
-  const { problem, stack, links } = MORE[slug];
+  const { problem, stack, links, open, proof, note } = MORE[slug];
   const Study = { marginguard: MarginStudy, routevision: RouteStudy, listed: ListedStudy, flowstate: FlowstateStudy }[slug];
   return (
     <article className="project" id={slug}>
@@ -61,9 +93,27 @@ export function Project({ work }: { work: Work }) {
           </a>
         ))}
       </p>
-      <Showcase slug={slug} />
-      <Study />
-      <p className="project-stack">Built with {stack}</p>
+      {proof && <Proof items={proof} note={note} />}
+      {slug === "flowstate" ? (
+        // The app that exists comes first; the idea that doesn't is opt-in.
+        <>
+          <Study />
+          <p className="project-stack">Built with {stack}</p>
+          <details className="deep">
+            <summary>{open}</summary>
+            <Showcase slug={slug} />
+          </details>
+        </>
+      ) : (
+        <>
+          <Showcase slug={slug} />
+          <p className="project-stack">Built with {stack}</p>
+          <details className="deep">
+            <summary>{open}</summary>
+            <Study />
+          </details>
+        </>
+      )}
     </article>
   );
 }

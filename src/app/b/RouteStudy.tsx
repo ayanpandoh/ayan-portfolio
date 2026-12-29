@@ -9,7 +9,7 @@ const SHEETS = [
 
 const TRACKERS = [
   ["ByteTrack, as first configured", "438", "7 frames"],
-  ["BoT-SORT with camera motion compensation", "305", "10 frames"],
+  ["BoT-SORT with camera motion compensation", "305", "15 frames"],
   ["plus a 90-frame missed-detection buffer", "272", "17 frames"],
 ];
 
@@ -76,7 +76,7 @@ export function RouteStudy() {
               Longer, fewer tracks are not proof of accuracy: there are no identity labels for this clip, and duplicate IDs
               still happen. By eye, the players who stay easy to follow keep one ID under both trackers; the difference is
               mostly in short-lived tracks. The first row ran ByteTrack with its low-score second pass switched off; with it on, the median
-              was 10 frames. Footage: <i>Kickoff Baker v Benedictine 2014</i> by Paulmcdonald,{" "}
+              was 10 frames. The “after” images also apply a field mask, which the table does not. Footage: <i>Kickoff Baker v Benedictine 2014</i> by Paulmcdonald,{" "}
               <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons (a different
               clip from the demo above).
             </p>

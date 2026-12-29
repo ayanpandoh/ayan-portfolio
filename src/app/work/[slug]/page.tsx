@@ -28,7 +28,7 @@ const stories: Record<Work["slug"], string[][]> = {
     routevision: [
         [
           "Tracking each player",
-          "A detector draws a box around each player in every frame. Multi-object tracking connects those boxes into one path per player, even when two players cross. Jersey color helps separate the teams.",
+          "A detector draws a box around each player in every frame. Multi-object tracking connects those boxes into paths, though identities can still switch or split when players cross. Jersey color helps separate the teams.",
         ],
         [
           "Correcting for camera angle",

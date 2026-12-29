@@ -145,7 +145,7 @@ export function Header() {
           className="toResume"
           href="/Ayan_Pandoh.pdf"
         >
-          Résumé
+          Resume
         </a>
       </nav>
     </header>

@@ -8,29 +8,16 @@ export type Role = {
   dates: string;
   location?: string;
   /** the problem, in a sentence */
-  summary: string;
+  summary?: string;
+  /** headline numbers, each with what it counts */
+  proof?: [string, string][];
   points: string[];
   stack?: string[];
   links?: { label: string; href: string }[];
 };
 
-/** Most recent first. */
+/** Oldest first, the order the page tells them in. */
 export const roles: Role[] = [
-  {
-    id: "blockhouse",
-    company: "Blockhouse Capital",
-    mark: "Blockhouse",
-    logo: "/logos/blockhouse.jpg",
-    role: "AI Model Evaluation Analyst",
-    dates: "Sep – Nov 2026",
-    location: "Remote",
-    summary: "Finding out where AI agents go wrong on the accounting work a small business actually does.",
-    points: [
-      "Evaluated 40+ AI agent deployments a week on accounting tasks that required multiple financial tools.",
-      "Converted small-business accounting workflows into test cases with defined inputs, rules and expected results.",
-      "Reviewed agent actions to trace failures to ambiguous instructions, incorrect tool calls and reasoning errors.",
-    ],
-  },
   {
     id: "knowt",
     company: "Knowt",
@@ -39,12 +26,17 @@ export const roles: Role[] = [
     role: "Software Engineering Intern",
     dates: "May – Aug 2026",
     location: "New York, NY",
-    summary: "AP and SAT ran on separate frontends, and every new exam needed screens to show it and questions to fill it.",
+    proof: [
+      ["22", "shared screens"],
+      ["20", "reusable components"],
+      ["7", "exam families"],
+      ["30-day", "CPA launch"],
+    ],
     points: [
-      "Led the migration of separate AP and SAT frontends to a shared React and TypeScript package with 22 screens and 20 reusable components, so teams could configure new exams without maintaining separate codebases.",
-      "Shipped a study platform for 6 CPA exams in about 30 days by reusing the shared screens and components.",
-      "Built an AI pipeline to generate and validate 5,000 questions across 7 exam families, including 32 CTE courses.",
-      "Processed questions in AWS Lambda and served them from DynamoDB through a GraphQL API on AppSync.",
+      "Led the migration of separate AP and SAT frontends to a shared React and TypeScript package containing 22 screens and 20 reusable components, enabling teams to configure new exam platforms without maintaining separate codebases.",
+      "Shipped a study platform for six CPA exams in approximately 30 days by reusing the shared frontend architecture.",
+      "Built an AI question generation and validation pipeline supporting seven exam families, including 32 CTE courses and six CPA exams.",
+      "Processed exam questions through AWS Lambda and served them from DynamoDB through a GraphQL API on AWS AppSync.",
     ],
     stack: ["React", "TypeScript", "AWS Lambda", "DynamoDB", "AWS AppSync", "GraphQL"],
     links: [
@@ -53,22 +45,43 @@ export const roles: Role[] = [
     ],
   },
   {
+    id: "blockhouse",
+    company: "Blockhouse Capital",
+    mark: "Blockhouse",
+    logo: "/logos/blockhouse.jpg",
+    role: "AI Model Evaluation Analyst",
+    dates: "Sep – Nov 2026",
+    location: "Remote",
+    summary:
+      "I evaluated how reliably AI agents completed accounting workflows across multiple financial tools and investigated why they failed.",
+    points: [
+      "Evaluated 40+ agent deployments a week.",
+      "Wrote test cases from small-business accounting workflows, each with defined inputs, rules and expected outcomes.",
+      "Traced failures to ambiguous instructions, incorrect tool calls and reasoning errors.",
+    ],
+  },
+  {
     id: "blueprint",
     company: "Rutgers Blueprint",
     mark: "Blueprint",
     logo: "/logos/blueprint.jpg",
     role: "UI/UX Design Fellow",
-    dates: "Oct 2026 – present",
-    summary: "A campus design fellowship, spent on how people find things on Pinterest.",
+    dates: "Oct – Dec 2026",
+    summary:
+      "People save hundreds of outfits on Pinterest but still struggle to decide what to wear. I designed myCloset to connect the inspiration people save with the clothes they already own.",
     points: [
-      "Analyzed more than 50 survey responses to identify user experience opportunities.",
-      "Designed Pinterest feature wireframes in Figma.",
+      "Analyzed 50+ survey responses and conducted competitive research to identify gaps in fashion discovery and outfit planning.",
+      "Designed seven high-fidelity Figma screens spanning digital wardrobe management, personalized outfit inspiration and contextual clothing search.",
+      "Developed interaction flows connecting wardrobe uploads, saved outfits, natural-language searches and shoppable outfit breakdowns.",
     ],
   },
 ];
 export const school = "Rutgers University–New Brunswick";
 export const degree =
   "B.S. in Computer Science and Finance · Expected May 2028";
+export const gpa = "3.8/4.0";
+export const coursework =
+  "Data Structures, Computer Architecture, Discrete Structures I and II, Linear Algebra, Statistics";
 export const favorites = [
   ["Films", "Good Will Hunting"],
   ["Christopher Nolan", "Memento, The Prestige, Interstellar"],

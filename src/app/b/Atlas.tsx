@@ -143,7 +143,7 @@ const GROUPS: [string, Skill[]][] = [
         uses: { marginguard: "Public repository with its history.", routevision: "Public repository.", listed: "Version control.", flowstate: "Version control." },
       },
       { name: "GitHub Actions", uses: { marginguard: "CI, and an action that checks billing code in a pull request." } },
-      { name: "Figma", uses: { blueprint: "Wireframes for a Pinterest feature." } },
+      { name: "Figma", uses: { blueprint: "The seven myCloset screens." } },
     ],
   ],
 ];
@@ -203,7 +203,7 @@ export function Atlas() {
           <div aria-live="polite">
             <h3>{name}</h3>
             {uses.length === 0 ? (
-              <p>On my résumé. None of the work on this page is built on it.</p>
+              <p>On my resume. None of the work on this page is built on it.</p>
             ) : (
               <ul>
                 {uses.map(([p, what]) => (

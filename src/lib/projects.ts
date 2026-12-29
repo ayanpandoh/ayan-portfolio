@@ -35,8 +35,8 @@ export const projects: Project[] = [
     name: "MarginGuard",
     descriptor: "Verified billing logic for AI",
     title: "Billing logic that proves itself.",
-    body: "Compiles a pricing agreement into a typed DSL, checks it against an independent specification with Z3, and hands the model back the counterexample that costs the most money.",
-    tags: ["Z3", "Python", "Typed DSL", "FastAPI"],
+    body: "Compares billing code with the pricing contract at every quantity, using exact math. It returns a proof that they match, or the exact invoice where they don’t.",
+    tags: ["Python", "Z3", "FastAPI", "Next.js"],
     tone: "dark",
   },
   {

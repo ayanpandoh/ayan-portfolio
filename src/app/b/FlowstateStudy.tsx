@@ -1,5 +1,5 @@
 const BUILT = [
-  "A native Mac study timer in SwiftUI, with pause and resume.",
+  "A native Mac study timer in SwiftUI, with pause and resume. Session data stays on the Mac.",
   "Session history in SwiftData, kept for 1, 7 or 30 days, or not at all.",
   "Recovery after sleep, quit or relaunch, including a shutdown race between the app closing and a save finishing.",
   "A camera experiment with a preview, where you label whether your phone is visible during ten-second holds. Nothing is recorded.",
@@ -32,7 +32,7 @@ export function FlowstateStudy() {
               <li key={b}>{b}</li>
             ))}
           </ul>
-          <p className="note">The phone in the demo above is this part, simulated.</p>
+          <p className="note">The phone simulation below shows this part. It is a concept, not a feature.</p>
         </div>
       </section>
     </div>

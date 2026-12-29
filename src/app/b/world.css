@@ -8,8 +8,9 @@
   z-index: 0;
   pointer-events: none;
 }
+/* The drawings are 2000x550. Any shorter than that slices the haze into a hard line. */
 :root {
-  --horizon: clamp(180px, 20vw, 300px);
+  --horizon: max(180px, 27.5vw);
 }
 .folio .ch {
   margin: 0 calc(50% - 50vw);
@@ -32,7 +33,7 @@
   --ground: #1c1210;
 }
 .ch-research {
-  --ground: #1c1210;
+  --ground: #10151d;
 }
 .ch-more {
   --before: #1c1210;
@@ -42,13 +43,8 @@
 .ch-skills {
   --ground: #10151d;
 }
-.ch-interests {
-  --before: #10151d;
-  --glow: #2c3f50;
-  --ground: #121a22;
-}
 .ch-contact {
-  --before: #121a22;
+  --before: #110e11;
   --glow: #202e3e;
   --ground: #0d0e13;
 }
@@ -69,11 +65,11 @@
 .ch-body {
   position: relative;
   z-index: 1;
-  padding: 2vw 0 7vw;
+  padding: 1.5vw 0 4vw;
 }
 .folio .ch h2.chapter-title {
   padding: 0;
-  margin: 0 0 clamp(24px, 3vw, 44px);
+  margin: 0 0 clamp(16px, 2vw, 28px);
   font-size: clamp(38px, 5vw, 76px);
   font-weight: 560;
   letter-spacing: -0.035em;
@@ -89,10 +85,10 @@ html[data-still] .folio *::after {
 
 /* Projects */
 .project {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 0;
 }
 .project + .project {
-  margin-top: clamp(80px, 9vw, 130px);
+  margin-top: clamp(48px, 5vw, 76px);
 }
 .project-head {
   display: flex;
@@ -100,7 +96,7 @@ html[data-still] .folio *::after {
   align-items: baseline;
   justify-content: space-between;
   gap: 8px 48px;
-  margin-bottom: 26px;
+  margin-bottom: 14px;
 }
 .folio .project h3 {
   margin: 0;
@@ -280,68 +276,6 @@ html[data-still] .folio *::after {
   }
 }
 
-/* Personal interests: a screen set up under the cliff. */
-.interests {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 7%;
-  align-items: start;
-}
-.screen {
-  padding: 12px;
-  background: #e8d9bd;
-}
-.screen-picture {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 9;
-  background: var(--film);
-  transition: background 0.4s;
-}
-.screen-picture {
-  position: relative;
-  overflow: hidden;
-}
-.screen-picture svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.screen-legs {
-  display: flex;
-  justify-content: space-between;
-  margin: 0 12%;
-  height: 44px;
-}
-.screen-legs i {
-  width: 6px;
-  background: #06090c;
-}
-.films {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 24px;
-  margin-top: 12px;
-}
-.folio .films button {
-  min-height: 44px;
-  font: inherit;
-  font-size: 17px;
-  color: inherit;
-  border-bottom: 2px solid transparent;
-}
-.folio .films button[aria-pressed="true"] {
-  border-color: #91d7e8;
-}
-.folio .interests p {
-  margin: 0 0 18px;
-}
-.folio .interests .facts {
-  margin: 28px 0;
-}
-
 /* Contact: the quiet after the walk. */
 .folio footer.ch.closing {
   margin: 0 calc(50% - 50vw);
@@ -412,7 +346,7 @@ html[data-still] .folio *::after {
   display: block;
   width: 100%;
 }
-.map-sheet ul {
+.map-sheet > ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -420,9 +354,23 @@ html[data-still] .folio *::after {
   inset: 0 0 auto;
   aspect-ratio: 1000 / 540;
 }
-.map-sheet li {
+.map-sheet > ul > li {
   position: absolute;
   translate: -50% -50%;
+}
+/* A place with stops inside it hangs down from its own marker. */
+.map-sheet > ul > li[data-group] {
+  translate: -50% 0;
+}
+.map-sheet ul ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.folio .map-sheet ul ul a {
+  min-height: 36px;
+  border-width: 0 1px 1px;
+  font-size: 15px;
 }
 .map-sheet a {
   display: flex;
@@ -458,16 +406,12 @@ html[data-still] .folio *::after {
     font-size: 0;
   }
   .ch-body {
-    padding: 28px 0 72px;
+    padding: 20px 0 40px;
   }
   .project + .project {
-    margin-top: 84px;
+    margin-top: 52px;
   }
-  .interests {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
-  }
-  .map-sheet ul {
+  .map-sheet > ul {
     position: static;
     aspect-ratio: auto;
     display: grid;
@@ -475,17 +419,27 @@ html[data-still] .folio *::after {
     gap: 8px;
     padding: 12px;
   }
-  .map-sheet li {
+  .map-sheet > ul > li,
+  .map-sheet > ul > li[data-group] {
     position: static;
     translate: none;
   }
+  .map-sheet > ul > li[data-group] {
+    grid-column: 1 / -1;
+  }
+  .map-sheet ul ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 6px;
+    padding-left: 14px;
+  }
+  .folio .map-sheet ul ul a {
+    min-height: 44px;
+    border-width: 1px;
+  }
 }
 
-.folio .interests p a {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  color: var(--blue, #91d7e8);
-}
 .folio footer.closing p {
   margin: 0;
 }

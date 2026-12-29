@@ -13,7 +13,7 @@ export function Contact() {
         <div>
           <a href={brand.linkedin}>LinkedIn ↗</a>
           <a href={brand.github}>GitHub ↗</a>
-          <a href="/Ayan_Pandoh.pdf">Résumé →</a>
+          <a href="/Ayan_Pandoh.pdf">Resume →</a>
           <a href="#top">Back to top ↑</a>
         </div>
       </div>

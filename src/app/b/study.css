@@ -23,12 +23,37 @@
 }
 .folio .project .project-stack {
   max-width: none;
-  margin: 24px 0 0;
+  margin: 10px 0 0;
   font-size: 15px;
   color: #c6b6a2;
 }
 .study {
-  margin-top: 40px;
+  margin-top: 20px;
+}
+
+/* The demos, a little denser than on their own pages. */
+.folio .project .mg {
+  padding: clamp(16px, 2vw, 26px);
+}
+.folio .project .mg-proof {
+  margin: 14px 0;
+  padding: 10px 0;
+}
+.folio .project .mg-contract p {
+  font-size: clamp(18px, 1.6vw, 21px);
+}
+.folio .project .mg figure {
+  margin-block: 0;
+}
+.folio .project .mg figure svg {
+  width: 100%;
+}
+.folio .project .ls-main {
+  min-height: 390px;
+  padding-block: 22px;
+}
+.folio .project .ls-list {
+  padding-block: 22px;
 }
 .folio .study .tabs {
   display: flex;
@@ -357,36 +382,51 @@
 }
 
 .folio .research-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 40px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.research-list a {
-  display: grid;
-  grid-template-columns: 10rem minmax(0, 18rem) minmax(0, 1fr);
-  gap: 4px 28px;
-  align-items: baseline;
-  padding: 18px 0;
+.research-list li {
+  display: flex;
+  flex-direction: column;
+  padding-top: 18px;
   border-top: 1px solid var(--rule);
 }
-.research-list li:last-child a {
-  border-bottom: 1px solid var(--rule);
-}
-.research-list .r-kind {
-  font-size: 15px;
-  color: #e1a54d;
-}
-.research-list .r-title {
-  font-size: 19px;
+.folio .research-list h3 {
+  margin: 0;
+  font-size: 21px;
   font-weight: 600;
   color: #fff3df;
 }
-.research-list .r-note {
+.folio .research-list .r-status {
+  margin: 4px 0 10px;
+  font-size: 14px;
+  color: #e1a54d;
+}
+.folio .research-list .r-note {
+  margin: 0 0 8px;
   font-size: 16px;
   color: #d8c8b3;
 }
-.research-list a:hover .r-title,
-.research-list a:focus-visible .r-title {
+.folio .research-list .r-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin: auto 0 0;
+  font-size: 16px;
+}
+.research-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: #e1a54d99;
+}
+.research-list a:hover {
   color: var(--blue);
 }
 
@@ -400,7 +440,7 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
-  .research-list a {
+  .folio .research-list {
     grid-template-columns: minmax(0, 1fr);
   }
   .folio .study .arch ol {
@@ -435,4 +475,229 @@
   .folio .stops a[href="/#about"] {
     display: none;
   }
+}
+
+/* Results, readable before anything has to be opened. */
+.proof {
+  margin: 0 0 18px;
+}
+.folio .proof ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 34px;
+  margin: 0;
+  padding: 12px 0;
+  list-style: none;
+  border-block: 1px solid var(--rule);
+}
+.proof li {
+  font-size: 15px;
+  line-height: 1.35;
+  color: #d8c8b3;
+}
+.proof span {
+  display: block;
+  max-width: 18ch;
+}
+.proof b {
+  display: block;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 620;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #ffd07a;
+}
+.folio .proof p {
+  max-width: 90ch;
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #c6b6a2;
+}
+.job .proof {
+  margin-top: 18px;
+}
+
+/* Depth that is there for whoever wants it. */
+.folio details.deep {
+  margin-top: 14px;
+}
+.folio .deep > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid #f5e5cb42;
+  border-radius: 3px;
+  font-size: 16px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--blue);
+}
+.deep > summary::-webkit-details-marker {
+  display: none;
+}
+.deep > summary::after {
+  content: "+";
+  font-size: 20px;
+  color: #e1a54d;
+}
+.deep[open] > summary::after {
+  content: "−";
+}
+.deep > summary:hover {
+  border-color: var(--blue);
+}
+
+/* Project directory */
+.directory {
+  margin-bottom: clamp(28px, 3vw, 44px);
+}
+.folio .directory ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.directory a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: 2px 12px;
+  height: 100%;
+  padding: 14px 0;
+  border-top: 2px solid #f5e5cb2e;
+}
+.directory a:hover {
+  border-color: #e1a54d;
+}
+.directory span {
+  grid-row: span 2;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #e1a54d;
+}
+.directory b {
+  font-size: 21px;
+  font-weight: 600;
+  color: #fff3df;
+}
+.directory em {
+  font-style: normal;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #c6b6a2;
+}
+@media (min-width: 901px) {
+  /* The contract and the code on the left, what they disagree by on the right. */
+  .folio .project .mg {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 34px;
+  }
+  .folio .project .mg-sources {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .folio .project .mg figure {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+  .folio .project .mg figure svg {
+    max-height: none;
+  }
+  /* The chart is scaled to half width here, so its labels are drawn larger. */
+  .folio .project .mg svg text {
+    font-size: 22px;
+  }
+  .folio .built {
+    grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
+    gap: 40px;
+  }
+  .folio .built > div:first-child ul {
+    columns: 2;
+    column-gap: 36px;
+  }
+  .built > div:first-child li {
+    break-inside: avoid;
+  }
+  .folio .atlas-group {
+    padding: 5px 0;
+  }
+  .folio .atlas button {
+    min-height: 38px;
+  }
+  .folio .atlas-group h3 {
+    padding-top: 8px;
+  }
+  .folio footer.closing .ch-body {
+    gap: 22px;
+    padding: 4vw 0 100px;
+  }
+}
+
+@media (max-width: 900px) {
+  .folio .directory ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .folio .directory ol {
+    gap: 0 14px;
+  }
+  .directory a {
+    padding: 8px 0;
+    gap: 0 8px;
+  }
+  .directory b {
+    font-size: 18px;
+  }
+  .directory em {
+    font-size: 13px;
+  }
+  .folio .atlas > p {
+    margin-bottom: 14px;
+  }
+  .folio .atlas-group {
+    padding: 6px 0;
+    gap: 0;
+  }
+  .folio .atlas-group h3 {
+    padding-top: 2px;
+  }
+  .folio .atlas-group > div {
+    gap: 0;
+  }
+  .folio .atlas button {
+    min-height: 36px;
+    padding: 0 7px;
+    gap: 5px;
+    font-size: 15px;
+  }
+  .folio .project .mg figure svg {
+    max-height: 130px;
+  }
+  .folio .project .ls-main {
+    min-height: 340px;
+  }
+  .folio .proof ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+  }
+}
+
+/* Touch targets. */
+.folio header > a,
+.folio a.jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }

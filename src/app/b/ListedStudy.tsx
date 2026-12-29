@@ -2,7 +2,7 @@ const POINTS = [
   ["Ranking by comparison", "Each new title is placed by binary insertion: a handful of head-to-head picks instead of a star rating."],
   ["Predicted scores", "Works from as few as 3 rated logs, blending your average with your genre averages and trusting the genre more when it covers more of the title."],
   ["Friends’ activity without scans", "The feed looks up who you follow, queries each of those activity partitions and merges by time. Posting stays cheap; reading grows with the number of people followed."],
-  ["Signed requests", "17 API routes on API Gateway, each behind a Cognito token check and backed by its own Lambda."],
+  ["Authenticated requests", "Every route on API Gateway checks a Cognito token and has its own Lambda."],
 ];
 
 export function ListedStudy() {

@@ -4,6 +4,7 @@ import { Sky } from "./Sky";
 import { Horizon } from "./Horizon";
 import { Atlas } from "./Atlas";
 import { DesertMap } from "./DesertMap";
+import { Directory } from "./Directory";
 import { Experience } from "./Experience";
 import { Project } from "./Project";
 import { Research } from "./Research";
@@ -13,8 +14,10 @@ import { portfolioOrder } from "@/lib/brand";
 import "./b.css";
 import "./interior.css";
 import "./experience.css";
+import "./closet.css";
 import "./world.css";
 import "./study.css";
+import "./cinema.css";
 export default function Home() {
   return (
     <main className="folio" id="top">
@@ -32,15 +35,10 @@ export default function Home() {
         <Horizon name="canyon" />
         <div className="ch-body">
           <h2 className="chapter-title">Featured projects</h2>
+          <Directory />
           {portfolioOrder.slice(0, 2).map((w) => (
             <Project work={w} key={w.slug} />
           ))}
-        </div>
-      </section>
-      <section id="research" className="ch ch-research">
-        <div className="ch-body">
-          <h2 className="chapter-title">Research and open source</h2>
-          <Research />
         </div>
       </section>
       <section id="more" className="ch ch-more">
@@ -50,6 +48,12 @@ export default function Home() {
           {portfolioOrder.slice(2).map((w) => (
             <Project work={w} key={w.slug} />
           ))}
+        </div>
+      </section>
+      <section id="research" className="ch ch-research">
+        <div className="ch-body">
+          <h2 className="chapter-title">Research &amp; Benchmarks</h2>
+          <Research />
         </div>
       </section>
       <section id="skills" className="ch ch-skills">

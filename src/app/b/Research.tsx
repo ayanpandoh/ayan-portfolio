@@ -4,12 +4,17 @@ export function Research() {
   return (
     <ul className="research-list">
       {research.map((e) => (
-        <li key={e.href}>
-          <a href={e.href} target="_blank" rel="noreferrer">
-            <span className="r-kind">{e.kind}</span>
-            <span className="r-title">{e.title} ↗</span>
-            <span className="r-note">{e.note}</span>
-          </a>
+        <li key={e.title}>
+          <h3>{e.title}</h3>
+          <p className="r-status">{e.status}</p>
+          <p className="r-note">{e.note}</p>
+          <p className="r-links">
+            {e.links.map(([label, href]) => (
+              <a key={href} href={href} target="_blank" rel="noreferrer" aria-label={`${e.title}: ${label}`}>
+                {label} ↗
+              </a>
+            ))}
+          </p>
         </li>
       ))}
     </ul>

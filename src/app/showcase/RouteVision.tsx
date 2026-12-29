@@ -29,7 +29,7 @@ const STAGES = [
   ["all", "Everything", "All the layers at once: boxes, the receiver’s route, the field view and the route ranking."],
   ["film", "Film", "The raw all-22 footage, before the pipeline touches it."],
   ["detect", "Detection", "A fine-tuned YOLO11s draws a box around every player in each frame."],
-  ["track", "Tracking", "BoT-SORT links boxes across frames, so each player keeps one identity and colour."],
+  ["track", "Tracking", "BoT-SORT links boxes across frames into tracks. Identities can still switch or split."],
   ["field", "Field", "Hand-placed landmarks give a homography that moves each player’s feet onto a top-down field."],
   ["route", "Route", "Following one receiver from the snap leaves a path that can be measured."],
   ["class", "Classification", "A GRU trained on NFL tracking data ranks which route this looks like so far."],
@@ -294,7 +294,7 @@ export function RouteVision() {
         <details>
           <summary>How this play was processed</summary>
           <p>
-            Fine-tuned YOLO11s and BoT-SORT produced the stored boxes and tracks. Field positions come from {data.meta.calibration.landmarks} hand-placed landmarks. The route ranking is from a GRU trained on 2018 NFL tracking data.
+            Fine-tuned YOLO11s and BoT-SORT produced the stored boxes and tracks. I chose the receiver and linked three of the tracker’s IDs by hand across a detection gap. Field positions come from {data.meta.calibration.landmarks} hand-placed landmarks. The route ranking is from a GRU trained on 2018 NFL tracking data.
           </p>
           <ul>{data.meta.assist.map((a) => <li key={a}>{a}</li>)}</ul>
           <p>
