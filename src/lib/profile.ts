@@ -26,8 +26,9 @@ export const roles: Role[] = [
     location: "Remote",
     summary: "Finding out where AI agents go wrong on the accounting work a small business actually does.",
     points: [
-      "Evaluated 40+ AI agent deployments a week, using test cases derived from small-business accounting workflows.",
-      "Traced failures across financial tools to ambiguous instructions, incorrect tool calls and model reasoning errors.",
+      "Evaluated 40+ AI agent deployments a week on accounting tasks that required multiple financial tools.",
+      "Converted small-business accounting workflows into test cases with defined inputs, rules and expected results.",
+      "Reviewed agent actions to trace failures to ambiguous instructions, incorrect tool calls and reasoning errors.",
     ],
   },
   {
@@ -38,14 +39,14 @@ export const roles: Role[] = [
     role: "Software Engineering Intern",
     dates: "May – Aug 2026",
     location: "New York, NY",
-    summary: "AP and SAT practice needed one frontend that could take new exam formats, and a pipeline to prepare the questions behind it.",
+    summary: "AP and SAT ran on separate frontends, and every new exam needed screens to show it and questions to fill it.",
     points: [
-      "Led the migration of AP and SAT exam interfaces to a shared React and Next.js frontend.",
-      "Built a serverless exam processing pipeline with AWS Lambda and DynamoDB for a platform serving over one million AP students.",
-      "Integrated GraphQL APIs through AWS AppSync.",
-      "Developed reusable components for multiple-choice drills, free-response practice and 98-question SAT mock exams.",
+      "Led the migration of separate AP and SAT frontends to a shared React and TypeScript package with 22 screens and 20 reusable components, so teams could configure new exams without maintaining separate codebases.",
+      "Shipped a study platform for 6 CPA exams in about 30 days by reusing the shared screens and components.",
+      "Built an AI pipeline to generate and validate 5,000 questions across 7 exam families, including 32 CTE courses.",
+      "Processed questions in AWS Lambda and served them from DynamoDB through a GraphQL API on AppSync.",
     ],
-    stack: ["React", "Next.js", "AWS Lambda", "DynamoDB", "AWS AppSync", "GraphQL"],
+    stack: ["React", "TypeScript", "AWS Lambda", "DynamoDB", "AWS AppSync", "GraphQL"],
     links: [
       { label: "Knowt AP exams", href: "https://knowt.com/exams/AP" },
       { label: "Knowt SAT exams", href: "https://knowt.com/exams/SAT" },

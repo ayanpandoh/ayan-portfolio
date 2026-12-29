@@ -4,6 +4,7 @@ const BUILT = [
   "Recovery after sleep, quit or relaunch, including a shutdown race between the app closing and a save finishing.",
   "A camera experiment with a preview, where you label whether your phone is visible during ten-second holds. Nothing is recorded.",
   "A scenario simulator with a virtual clock, so timing rules are tested without waiting.",
+  "73 automated tests across 13 suites, covering session recovery, camera cleanup and reminder timing.",
 ];
 
 const DESIGNED = [

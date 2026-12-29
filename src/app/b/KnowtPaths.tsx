@@ -5,14 +5,14 @@ const PATHS = [
   {
     key: "prepare",
     name: "Preparing questions",
-    nodes: ["Exam questions", "AWS Lambda pipeline"],
-    does: "Exam questions pass through a serverless pipeline that processes them and stores the result in DynamoDB.",
+    nodes: ["AI generation and validation", "AWS Lambda processing"],
+    does: "Questions are generated and validated by an AI pipeline, processed in AWS Lambda and stored in DynamoDB.",
   },
   {
     key: "serve",
     name: "Serving an exam",
-    nodes: ["React and Next.js exam interface", "GraphQL API on AppSync"],
-    does: "The shared AP and SAT frontend asks a GraphQL API on AppSync for questions, which it reads from DynamoDB.",
+    nodes: ["Shared React and TypeScript screens", "GraphQL API on AppSync"],
+    does: "The shared exam screens ask a GraphQL API on AppSync for questions, which it reads from DynamoDB.",
   },
 ] as const;
 

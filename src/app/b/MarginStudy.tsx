@@ -123,7 +123,7 @@ export function MarginStudy() {
             </dl>
             <p className="note">
               The contracts are synthetic, so this tests the verifier, not how often real billing code is wrong. Careful
-              boundary tests found 93.9% of the same faults; example tests found 73.2%.
+              boundary tests found 93.9% of the same faults and missed 476; example tests found 73.2%.
             </p>
           </>,
         ],

@@ -30,6 +30,7 @@ const GROUPS: [string, Skill[]][] = [
       {
         name: "TypeScript",
         uses: {
+          knowt: "A shared package of 22 screens and 20 reusable components.",
           listed: "The Lambda handlers and the CDK infrastructure.",
           marginguard: "The web app around the verifier.",
           routevision: "The React front end.",
@@ -59,7 +60,7 @@ const GROUPS: [string, Skill[]][] = [
       {
         name: "React",
         uses: {
-          knowt: "The shared frontend for AP and SAT exams, with reusable practice components.",
+          knowt: "The shared screens for AP, SAT and CPA exam practice.",
           marginguard: "The web app that runs a check and shows the counterexample.",
           routevision: "The interface for uploading and reviewing plays.",
         },
@@ -67,7 +68,6 @@ const GROUPS: [string, Skill[]][] = [
       {
         name: "Next.js",
         uses: {
-          knowt: "AP and SAT exam interfaces moved onto one Next.js frontend.",
           marginguard: "The live demo.",
         },
       },
@@ -93,7 +93,7 @@ const GROUPS: [string, Skill[]][] = [
     [
       {
         name: "AWS Lambda",
-        uses: { knowt: "A serverless pipeline that processes exam questions.", listed: "The backend for every API route." },
+        uses: { knowt: "Processed the generated exam questions.", listed: "The backend for every API route." },
       },
       {
         name: "DynamoDB",
