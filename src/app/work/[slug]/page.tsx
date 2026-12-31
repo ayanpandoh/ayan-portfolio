@@ -6,25 +6,8 @@ import { portfolioOrder as works, type Work } from "@/lib/brand";
 import { Footer } from "../../b/portfolio";
 import "../../b/b.css";
 
-const stories: Record<Work["slug"], string[][]> = {
-    listed: [
-        [
-          "Why pick between two",
-          "I can usually tell you which of two movies I’d rather see again. Ask me for the difference between a 7 and an 8 and I’m less sure. Listed builds a list out of the easier question. Each choice places one movie above another.",
-        ],
-        [
-          "Finding things through friends",
-          "A recommendation means more when you know who made it. A friend who puts your favorite film at the top of their list gives you a reason to look at their second pick. That overlap is the signal I’m interested in for personalized recommendations.",
-        ],
-        [
-          "How the activity feed loads",
-          "The activity endpoint takes the user’s identity from the authenticated request. Lambda looks up the accounts they follow in DynamoDB, fetches those activity streams and profiles in parallel, then merges the results by time. This keeps each post cheap to write. The cost of opening a feed grows with the number of people followed.",
-        ],
-        [
-          "Supporting two backends",
-          "The Swift client has separate Supabase and AWS implementations behind a shared backend interface. That lets the app keep the same calls for profiles and social activity while the storage and authentication code changes.",
-        ],
-    ],
+// Listed has its own page, in ../listed.
+const stories: Record<Exclude<Work["slug"], "listed">, string[][]> = {
     routevision: [
         [
           "Tracking each player",
@@ -85,7 +68,7 @@ const stories: Record<Work["slug"], string[][]> = {
     ],
 };
 export function generateStaticParams() {
-  return works.map(({ slug }) => ({ slug }));
+  return works.filter((w) => w.slug !== "listed").map(({ slug }) => ({ slug }));
 }
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
@@ -101,6 +84,7 @@ export default async function Project({ params }: Props) {
   const { slug } = await params;
   const w = works.find((x) => x.slug === slug);
   if (!w) notFound();
+  if (w.slug === "listed") notFound();
   const story = stories[w.slug];
   return (
     <main className="folio" id="top">

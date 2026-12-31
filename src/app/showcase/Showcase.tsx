@@ -9,8 +9,9 @@ const DEMOS = { listed: Listed, routevision: RouteVision, marginguard: MarginGua
 
 export function Showcase({ slug }: { slug: Work["slug"] }) {
   const Demo = DEMOS[slug];
+  // Listed brings its own styles.
   return (
-    <div className={"show show-" + slug} style={{ viewTransitionName: slug }}>
+    <div className={slug === "listed" ? "show-listed" : "show show-" + slug} style={{ viewTransitionName: slug }}>
       <Demo />
     </div>
   );

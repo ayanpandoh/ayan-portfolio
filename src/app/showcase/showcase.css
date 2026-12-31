@@ -154,98 +154,6 @@
   text-decoration: underline;
 }
 
-/* Listed: the app's own cream and clay. */
-.ls {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  background: #faf3e0;
-  color: #0e0f1a;
-  border-radius: 18px;
-  overflow: hidden;
-}
-.folio .show .ls p,
-.folio .show .ls .small {
-  color: #52483d;
-}
-.folio .show .ls h4 {
-  font-size: clamp(22px, 2.4vw, 32px);
-  letter-spacing: -0.03em;
-  margin-bottom: 4px;
-}
-.ls-main {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 34px 20px;
-  min-height: 500px;
-}
-.ls-pair {
-  display: flex;
-  justify-content: center;
-  gap: clamp(14px, 3vw, 34px);
-  margin: auto 0;
-  padding: 18px 0;
-}
-.folio .show .ls-pair button {
-  padding: 0;
-  translate: 0 0;
-  transition: translate 0.25s;
-}
-.folio .show .ls-pair button:is(:hover, :focus-visible) {
-  translate: 0 -8px;
-}
-.ls-poster {
-  display: block;
-  width: clamp(120px, 15vw, 188px);
-}
-.ls-poster svg {
-  display: block;
-  width: 100%;
-  border-radius: 8px;
-  box-shadow: 0 18px 26px -18px #3a1f10;
-}
-.ls-poster em {
-  display: block;
-  font-style: normal;
-  font-weight: 600;
-  margin-top: 10px;
-  line-height: 1.25;
-}
-.folio .show .ls-go {
-  background: #9a6650;
-  color: #fff;
-  padding: 0 26px;
-  border-radius: 8px;
-  font-weight: 600;
-}
-.folio .show .ls-tie {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.ls-list {
-  background: #f0e5cb;
-  padding: 34px 26px;
-}
-.ls-list li {
-  display: grid;
-  grid-template-columns: 1.2em 40px 1fr auto;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid #0e0f1a1f;
-}
-.ls-thumb svg {
-  display: block;
-  width: 40px;
-  border-radius: 4px;
-}
-.ls-list i {
-  font-style: normal;
-  font-weight: 700;
-  color: #7a4c39;
-}
-
 /* MarginGuard: a ruled ledger in mineral blue. */
 .mg {
   background: #10161b;
@@ -448,7 +356,6 @@
 
 @media (max-width: 900px) {
   .rv-stage,
-  .ls,
   .mg-sources {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -458,9 +365,6 @@
   .rv-read {
     grid-template-columns: minmax(0, 1fr);
     gap: 26px;
-  }
-  .ls-main {
-    min-height: 460px;
   }
 }
 @media (max-width: 600px) {

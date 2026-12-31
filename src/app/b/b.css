@@ -841,3 +841,11 @@ html:has(.folio) {
     filter: brightness(0.35) saturate(0.7);
   }
 }
+
+/* Narrow screens keep fewer links, on every page. */
+@media (max-width: 600px) {
+  .folio .stops a[href="/#research"],
+  .folio .stops a[href="/#about"] {
+    display: none;
+  }
+}

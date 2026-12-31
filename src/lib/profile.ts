@@ -35,7 +35,7 @@ export const roles: Role[] = [
     points: [
       "Led the migration of separate AP and SAT frontends to a shared React and TypeScript package containing 22 screens and 20 reusable components, enabling teams to configure new exam platforms without maintaining separate codebases.",
       "Shipped a study platform for six CPA exams in approximately 30 days by reusing the shared frontend architecture.",
-      "Built an AI question generation and validation pipeline supporting seven exam families, including 32 CTE courses and six CPA exams.",
+      "Built an AI pipeline that generated and validated 5,000+ questions for seven exam families, including 32 CTE courses and six CPA exams.",
       "Processed exam questions through AWS Lambda and served them from DynamoDB through a GraphQL API on AWS AppSync.",
     ],
     stack: ["React", "TypeScript", "AWS Lambda", "DynamoDB", "AWS AppSync", "GraphQL"],
@@ -101,7 +101,7 @@ export const expertise = [
   [
     "Consumer products",
     "Listed",
-    "Pairwise ranking, social graphs and serverless APIs built with TypeScript and AWS.",
+    "A native iOS app with pairwise ranking, on-device recommendations and a serverless AWS backend.",
   ],
   [
     "Native apps",

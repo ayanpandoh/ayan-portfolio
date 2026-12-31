@@ -1,8 +1,8 @@
 const POINTS = [
-  ["Ranking by comparison", "Each new title is placed by binary insertion: a handful of head-to-head picks instead of a star rating."],
-  ["Predicted scores", "Works from as few as 3 rated logs, blending your average with your genre averages and trusting the genre more when it covers more of the title."],
-  ["Friends’ activity without scans", "The feed looks up who you follow, queries each of those activity partitions and merges by time. Posting stays cheap; reading grows with the number of people followed."],
-  ["Authenticated requests", "Every route on API Gateway checks a Cognito token and has its own Lambda."],
+  ["Ranking by comparison", "A new title takes at most 10 comparisons to place among 1,000 when none are skipped. Ties, skips and undo are handled, and devices merge choices the same way."],
+  ["Recommendations on the phone", "TF-IDF and cosine similarity over plot summaries, plus genres. Liked and disliked titles both count, and each pick says why it’s there."],
+  ["Offline and in sync", "Diary entries queue on the phone and are written once. Conflicting saves are rejected by the server and merged by the app."],
+  ["One rule for visibility", "Every read goes through one access check covering friends, followers, private accounts and blocks."],
 ];
 
 export function ListedStudy() {
@@ -18,32 +18,6 @@ export function ListedStudy() {
             </div>
           ))}
         </dl>
-        <details className="arch">
-          <summary>Show the backend architecture</summary>
-          <ol>
-            <li>
-              <b>SwiftUI app</b>
-              <span>iOS client</span>
-            </li>
-            <li>
-              <b>Cognito</b>
-              <span>sign in, issues the token</span>
-            </li>
-            <li>
-              <b>API Gateway</b>
-              <span>HTTP API, rejects requests without it</span>
-            </li>
-            <li>
-              <b>Lambda</b>
-              <span>one function per route, TypeScript</span>
-            </li>
-            <li>
-              <b>DynamoDB and S3</b>
-              <span>7 tables; avatars in S3</span>
-            </li>
-          </ol>
-          <p>All of it is defined with AWS CDK.</p>
-        </details>
       </section>
     </div>
   );

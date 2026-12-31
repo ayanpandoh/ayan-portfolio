@@ -43,11 +43,11 @@ const MORE: Record<Work["slug"], Detail> = {
       "Game film shows how a receiver gets open, but none of it is data. RouteVision finds the players, follows them from frame to frame and estimates where they are on the field. A separate classifier names routes from NFL tracking data.",
     open: "Tracker comparison and route classifier",
     proof: [
-      ["7 → 17", "frames in the median track"],
+      ["10 → 17", "frames in the median track"],
       ["63.1%", "accuracy on 5,309 held-out routes"],
       ["12", "route types"],
     ],
-    note: "Tracking was measured on one video clip. The classifier was evaluated separately, on NFL tracking data rather than video. The baseline of 7 is ByteTrack with its low-score pass off; with it on, 10.",
+    note: "Tracking was measured on one video clip. The classifier was evaluated separately, on NFL tracking data rather than video. The baseline is ByteTrack with its low-score pass on; with it off, 7.",
     stack: "Python, PyTorch, YOLO11, BoT-SORT, OpenCV, FastAPI, React",
     links: [
       ["routevision.dev", "https://routevision.dev"],
@@ -58,14 +58,16 @@ const MORE: Record<Work["slug"], Detail> = {
   },
   listed: {
     problem:
-      "I can tell you which of two movies I’d rather watch again far more easily than whether one is a 7 or an 8. Listed builds your ranking from that easier question, predicts a score for what you haven’t seen and shows what friends are watching.",
-    open: "Ranking, predictions and the AWS backend",
+      "A social app for film and television. Pick between two titles and Listed builds your ranking, scores it, suggests what to watch next and shows what friends thought.",
+    open: "Ranking, recommendations and sync",
     proof: [
-      ["3", "rated logs before the first prediction"],
-      ["17", "authenticated API routes"],
+      ["50", "API routes live on AWS"],
+      ["≤10", "picks to place a title among 1,000"],
+      ["677", "automated tests passing"],
     ],
+    note: "The backend is deployed. The iOS app isn’t on the App Store.",
     stack: "SwiftUI, TypeScript, AWS CDK, Lambda, DynamoDB, Cognito, API Gateway",
-    links: [["How it works", "/work/listed"]],
+    links: [["Try the full demo and see the app", "/work/listed"]],
   },
   flowstate: {
     problem:

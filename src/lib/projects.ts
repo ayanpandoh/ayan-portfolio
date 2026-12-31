@@ -15,10 +15,10 @@ export const projects: Project[] = [
   {
     slug: "listed",
     name: "Listed",
-    descriptor: "A film and TV diary with friends",
-    title: "A film and TV diary that ranks itself.",
+    descriptor: "A social film and TV app",
+    title: "Rank what you watch. Find what’s next.",
     body: "Log what you watch, rate it, and settle close calls with head-to-head comparisons. Friends' activity sits next to your own, so the next thing you watch comes from someone you trust.",
-    tags: ["SwiftUI", "React", "TMDB", "AWS"],
+    tags: ["SwiftUI", "TypeScript", "TMDB", "AWS"],
     tone: "dark",
   },
   {

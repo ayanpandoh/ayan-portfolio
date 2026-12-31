@@ -85,7 +85,7 @@ const GROUPS: [string, Skill[]][] = [
       { name: "Node.js", uses: { listed: "The runtime for one Lambda per API route." } },
       { name: "GraphQL", uses: { knowt: "The exam interface retrieves questions through a GraphQL API." } },
       { name: "AppSync", uses: { knowt: "Served that GraphQL API between the interface and DynamoDB." } },
-      { name: "API Gateway", uses: { listed: "17 routes, each behind a Cognito token check." } },
+      { name: "API Gateway", uses: { listed: "50 routes, with Cognito tokens checked at the gateway." } },
     ],
   ],
   [
@@ -97,7 +97,7 @@ const GROUPS: [string, Skill[]][] = [
       },
       {
         name: "DynamoDB",
-        uses: { knowt: "Stores the questions the exam interface reads.", listed: "7 tables, with a feed that avoids full scans." },
+        uses: { knowt: "Stores the questions the exam interface reads.", listed: "8 tables, with a feed that avoids full scans." },
       },
       { name: "Cognito", uses: { listed: "Sign in and request authorization." } },
       { name: "AWS CDK", uses: { listed: "All of the infrastructure, defined in code." } },

@@ -48,13 +48,6 @@
 .folio .project .mg figure svg {
   width: 100%;
 }
-.folio .project .ls-main {
-  min-height: 390px;
-  padding-block: 22px;
-}
-.folio .project .ls-list {
-  padding-block: 22px;
-}
 .folio .study .tabs {
   display: flex;
   flex-wrap: wrap;
@@ -471,10 +464,6 @@
     grid-row: 2;
     grid-column: 1 / -1;
   }
-  .folio .stops a[href="/#research"],
-  .folio .stops a[href="/#about"] {
-    display: none;
-  }
 }
 
 /* Results, readable before anything has to be opened. */
@@ -684,10 +673,7 @@
   .folio .project .mg figure svg {
     max-height: 130px;
   }
-  .folio .project .ls-main {
-    min-height: 340px;
-  }
-  .folio .proof ul {
+    .folio .proof ul {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px 18px;

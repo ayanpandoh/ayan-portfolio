@@ -61,16 +61,16 @@ export const works: Work[] = [
   {
     slug: "listed",
     name: "Listed",
-    phrase: "a consumer film network on serverless AWS",
-    title: "A taste graph for film and television.",
-    desc: "A film and TV app where you rank what you’ve watched by picking between two titles at a time.",
-    facts: ["Social discovery", "AWS"],
+    phrase: "a social film and TV app on serverless AWS",
+    title: "Rank what you watch. Find what’s next.",
+    desc: "A social iOS app that ranks films and TV from head-to-head picks and suggests what to watch next.",
+    facts: ["iOS", "AWS"],
     question: "What does a ranking built from head-to-head choices look like?",
     details: [
-      ["How it works", "Each pick places one title above another. You can also see what your friends are watching."],
-      ["Built with", "Swift, TypeScript, AWS Lambda, DynamoDB"],
+      ["How it works", "Each pick places one title above another. Scores, recommendations and a friends feed follow from your list."],
+      ["Built with", "SwiftUI, TypeScript, AWS Lambda, DynamoDB"],
     ],
-    caption: "Try a ranking round. These films are made up.",
+    caption: "A demo library with real films.",
   },
   {
     slug: "flowstate",
