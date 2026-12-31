@@ -58,7 +58,7 @@ const MORE: Record<Work["slug"], Detail> = {
   },
   listed: {
     problem:
-      "A social app for film and television. Pick between two titles and Listed builds your ranking, scores it, suggests what to watch next and shows what friends thought.",
+      "My long-term project: a social app for film and television. Pick between two titles and Listed builds your ranking, scores it, suggests what to watch next and shows what friends thought.",
     open: "Ranking, recommendations and sync",
     proof: [
       ["50", "API routes live on AWS"],

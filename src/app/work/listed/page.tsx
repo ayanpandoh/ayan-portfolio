@@ -77,7 +77,7 @@ export default function ListedPage() {
               what to watch next and shows you what friends thought.
             </p>
             <p className="lp-status">
-              Native iOS app and AWS backend, designed and built by me. The API is deployed; the app isn’t on the App Store.
+              My long-term project: a native iOS app and AWS backend, designed and built by me. The API is deployed; the app isn’t on the App Store.
             </p>
           </div>
         </div>

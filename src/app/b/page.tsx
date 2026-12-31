@@ -36,7 +36,7 @@ export default function Home() {
         <div className="ch-body">
           <h2 className="chapter-title">Featured projects</h2>
           <Directory />
-          {portfolioOrder.slice(0, 2).map((w) => (
+          {portfolioOrder.slice(0, 3).map((w) => (
             <Project work={w} key={w.slug} />
           ))}
         </div>
@@ -44,8 +44,8 @@ export default function Home() {
       <section id="more" className="ch ch-more">
         <Horizon name="plateau" />
         <div className="ch-body">
-          <h2 className="chapter-title">Additional projects</h2>
-          {portfolioOrder.slice(2).map((w) => (
+          <h2 className="chapter-title">Just getting started</h2>
+          {portfolioOrder.slice(3).map((w) => (
             <Project work={w} key={w.slug} />
           ))}
         </div>
